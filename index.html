@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Goudsbloem 15 – Jordaan, Amsterdam</title>
+<meta name="description" content="Goudsbloem 15: logeren in het hart van de Jordaan, Amsterdam.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style id="css-d" media="not all">
+
+body{margin:0}
+.am{display:flex;align-items:center;justify-content:flex-start;gap:14px}
+.am svg{flex-shrink:0;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+a{color:inherit;text-decoration:none}a:hover{opacity:.65}
+.lb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.sec{padding:92px 64px}
+.fl{width:20px;height:14px;flex-shrink:0;border-radius:2px;display:block}
+.lopt{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;background:none;border:0;border-radius:4px;cursor:pointer;font-family:inherit;text-align:left;white-space:nowrap}
+.lopt:hover{background:rgba(255,255,255,.08)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bc>div{aspect-ratio:auto!important;min-height:140px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:999px;transition:opacity .3s,transform .3s}
+.btn:hover{opacity:.85;transform:translateY(-1px)}
+img.p{transition:filter .5s}img.p:hover{filter:brightness(.92)}
+.inp{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #555;color:#fff;font:inherit;font-size:17px;padding:10px 0;border-radius:0}
+.inp:focus{outline:0;border-bottom-color:#fff}
+@keyframes fd{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.fd{animation:fd linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}}
+@media (max-width:820px){.sec{padding:64px 24px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.hcard{display:none!important}.hpad{padding:24px!important}.sc{height:680px!important}.flogo{justify-content:flex-start!important}.lcode{display:none}.nbook{display:none!important}.nr{gap:14px!important}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<style id="css-m" media="not all">
+
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.65}
+.lb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.sec{padding:52px 24px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #e2e2e2;padding-top:20px;margin-bottom:36px}
+.hd h2{margin:0;font-size:26px;font-weight:400;letter-spacing:-.01em}
+.ph{width:100%;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:999px}
+.inp{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid #555;color:#fff;font:inherit;font-size:17px;padding:10px 0;border-radius:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid #e2e2e2}
+.am{display:flex;align-items:center;justify-content:flex-start;gap:14px}
+.fl{width:20px;height:14px;flex-shrink:0;border-radius:2px;display:block}
+.am svg{flex-shrink:0;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-d">
+<div style="font-family: 'Jost', 'Futura', sans-serif; color: #0a0a0a; background: #ffffff; font-weight: 400; font-size: 17px; line-height: 1.55">
+
+<header id="top" style="position: relative; min-height: 900px; background: #0a0a0a; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<img class="p" src="assets/2ee4dc53b586.jpg" alt="Woonkamer" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #1c1c1c; color: #777777; display: flex; align-items: center; justify-content: center; font-size: 13px; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.5); pointer-events: none"></div>
+<nav class="hpad" style="position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 32px 64px">
+<button class="lb" onClick="{{ toggleMenu }}" style="background: none; border: 0; color: #ffffff; cursor: pointer; padding: 16px 0; min-width: 88px; text-align: left; font-family: inherit; justify-self: start">{{ t.k0 }}</button>
+<a href="#top" aria-label="Goudsbloem 15"><span style="display: inline-flex; align-items: center; gap: 0.9em; font-size: 14px; white-space: nowrap; line-height: 1"><span style="font-weight: 600; letter-spacing: 0.38em; margin-right: -0.38em">GOUDSBLOEM</span><span aria-hidden="true" style="width: 1px; height: 1.9em; background: currentColor; opacity: 0.6"></span><span style="font-weight: 300; letter-spacing: 0.12em">15</span></span></a>
+<div class="nr" style="justify-self: end; display: flex; align-items: center; gap: 28px">
+<div style="position: relative">
+<button class="lb" type="button" aria-label="Taal / Language" onClick="{{ toggleLang }}" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0; background: none; border: 0; color: #ffffff; cursor: pointer; font-family: inherit">
+<sc-if value="{{ isNl }}" hint-placeholder-val="{{ true }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#ffffff"></rect><rect width="20" height="4.67" fill="#AE1C28"></rect><rect y="9.33" width="20" height="4.67" fill="#21468B"></rect></svg></sc-if>
+<sc-if value="{{ isEn }}" hint-placeholder-val="{{ false }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"></rect><path d="M0 0L20 14M20 0L0 14" stroke="#ffffff" stroke-width="3"></path><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1"></path><path d="M10 0V14M0 7H20" stroke="#ffffff" stroke-width="4.6"></path><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.8"></path></svg></sc-if>
+<sc-if value="{{ isEs }}" hint-placeholder-val="{{ false }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"></rect><rect y="3.5" width="20" height="7" fill="#F1BF00"></rect></svg></sc-if>
+<sc-if value="{{ isDe }}" hint-placeholder-val="{{ false }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#DD0000"></rect><rect width="20" height="4.67" fill="#000000"></rect><rect y="9.33" width="20" height="4.67" fill="#FFCE00"></rect></svg></sc-if>
+<span class="lcode">{{ langCode }}</span>
+<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l4 4 4-4"></path></svg>
+</button>
+<sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 0; top: 100%; min-width: 190px; padding: 6px; background: rgba(20,20,20,0.96); border-radius: 6px; display: flex; flex-direction: column">
+<button class="lb lopt" type="button" onClick="{{ pk.nl }}" style="color: {{ lf.nl }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#ffffff"></rect><rect width="20" height="4.67" fill="#AE1C28"></rect><rect y="9.33" width="20" height="4.67" fill="#21468B"></rect></svg>Nederlands</button>
+<button class="lb lopt" type="button" onClick="{{ pk.en }}" style="color: {{ lf.en }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"></rect><path d="M0 0L20 14M20 0L0 14" stroke="#ffffff" stroke-width="3"></path><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1"></path><path d="M10 0V14M0 7H20" stroke="#ffffff" stroke-width="4.6"></path><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.8"></path></svg>English</button>
+<button class="lb lopt" type="button" onClick="{{ pk.es }}" style="color: {{ lf.es }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"></rect><rect y="3.5" width="20" height="7" fill="#F1BF00"></rect></svg>Español</button>
+<button class="lb lopt" type="button" onClick="{{ pk.de }}" style="color: {{ lf.de }}"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#DD0000"></rect><rect width="20" height="4.67" fill="#000000"></rect><rect y="9.33" width="20" height="4.67" fill="#FFCE00"></rect></svg>Deutsch</button>
+</div>
+</sc-if>
+</div>
+<a class="lb" href="#contact" style="padding: 16px 0; text-align: right">{{ t.k1 }}</a>
+<a class="btn lb nbook" href="#contact" onClick="{{ openBook }}" style="height: 44px; padding: 0 22px; background: #ffffff; color: #0a0a0a; white-space: nowrap">{{ t.k19 }}</a>
+</div>
+</nav>
+<div class="hpad" style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 64px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div class="lb" style="color: #d0d0d0">{{ t.k2 }}</div>
+<h1 style="margin: 0; font-size: clamp(44px, 6.2vw, 92px); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em">{{ t.k4 }}<br>{{ t.k5 }}</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn lb" href="#contact" onClick="{{ openBook }}" style="background: #ffffff; color: #0a0a0a">{{ t.k7 }}</a>
+<a class="btn lb" href="#woning" style="background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.55)">{{ t.k9 }}</a>
+</div>
+</div>
+<a class="hcard" href="#woning" style="display: flex; align-items: center; gap: 16px; padding: 12px 24px 12px 12px; background: rgba(20,20,20,0.78); border-radius: 6px; flex-shrink: 0">
+<img class="p" src="assets/ddf4634373db.jpg" alt="Gevel" style="width: 72px; height: 72px; background: #333333; color: #888888; font-size: 10px; display: flex; align-items: center; justify-content: center; border-radius: 3px; object-fit: cover; display: block">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div class="lb" style="color: #b5b5b5">{{ t.k10 }}</div>
+<div style="font-size: 15px; line-height: 1.35">Eerste Goudsbloemdwarsstraat 15-AH<br>1015 JV Amsterdam</div>
+</div>
+</a>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 3; background: #0a0a0a; display: flex; flex-direction: column; padding: 32px 64px; gap: 48px">
+<button class="lb" onClick="{{ toggleMenu }}" style="background: none; border: 0; color: #ffffff; cursor: pointer; padding: 16px 0; align-self: flex-start; font-family: inherit">{{ t.k11 }}</button>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.15; letter-spacing: -0.01em">
+<a href="#woning" onClick="{{ toggleMenu }}">{{ t.k12 }}</a>
+<a href="#galerij" onClick="{{ toggleMenu }}">{{ t.k13 }}</a>
+<a href="#kenmerken" onClick="{{ toggleMenu }}">{{ t.k14 }}</a>
+<a href="#plattegrond" onClick="{{ toggleMenu }}">{{ t.k16 }}</a>
+<a href="#buurt" onClick="{{ toggleMenu }}">{{ t.k17 }}</a>
+<a href="#voorwaarden" onClick="{{ toggleMenu }}">Voorzieningen</a>
+<a href="#contact" onClick="{{ openBook }}">{{ t.k19 }}</a>
+</div>
+<div style="display: flex; gap: 4px"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="4"><button class="lb" type="button" aria-label="{{ l.name }}" onClick="{{ l.pick }}" style="min-width: 44px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ l.bd }}; color: {{ l.fg }}; cursor: pointer; font-family: inherit">{{ l.code }}</button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{ bookOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 4; background: rgba(0,0,0,0.6); display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="{{ t.k55 }}" style="width: 100%; max-width: 1040px; box-sizing: border-box; background: #1c1c1c; color: #ffffff; border-radius: 6px; padding: 24px 40px 40px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em">{{ t.k55 }}</h2>
+<button class="lb" type="button" onClick="{{ closeBook }}" style="background: none; border: 0; color: #ffffff; cursor: pointer; height: 44px; padding: 0; font-family: inherit">{{ t.k11 }}</button>
+</div>
+<div class="bk">
+<div style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 32px; border-radius: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 30px; line-height: 1.1; letter-spacing: -0.015em">{{ nightsTitle }}</div><div style="color: #555555; font-size: 15px">{{ rangeLabel }}</div></div>
+<div style="display: flex; gap: 8px; flex-shrink: 0"><button type="button" aria-label="Vorige maand" disabled="{{ atStart }}" onClick="{{ prev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">←</button><button type="button" aria-label="Volgende maand" onClick="{{ next }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">→</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 40px; border-top: 1px solid #ececec; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel2 }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days2 }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid #ececec; padding-top: 8px">
+<span style="color: #555555; font-size: 13px">{{ t.ms }}</span>
+<button type="button" onClick="{{ clearDates }}" style="height: 44px; padding: 0; background: none; border: 0; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ t.cl }}</button>
+</div>
+</div>
+<form onSubmit="{{ book }}" style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 32px; border-radius: 16px; box-shadow: 0 6px 28px rgba(0,0,0,0.28)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 34px; line-height: 1; letter-spacing: -0.02em">{{ rate }}</span><span style="color: #555555; font-size: 15px">{{ t.pn2 }}</span></span><span class="lb" style="font-size: 10px; color: #555555">{{ nightsShort }}</span></div>
+<div style="border: 1px solid #b0b0b0; border-radius: 12px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k58 }}</span><span style="font-size: 15px; color: {{ inFg }}">{{ inLabel }}</span></div>
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k59 }}</span><span style="font-size: 15px; color: {{ outFg }}">{{ outLabel }}</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-top: 1px solid #b0b0b0"><span style="display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k60 }}</span><span style="font-size: 15px">{{ guestsLabel }}</span></span><span style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Minder gasten" onClick="{{ less }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">−</button><button type="button" aria-label="Meer gasten" onClick="{{ more }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">+</button></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #b0b0b0">
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k62 }}</span><input type="text" name="naam" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k63 }}</span><input type="email" name="email" autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="lb" type="submit" style="height: 56px; border-radius: 999px; background: #0a0a0a; color: #ffffff; border: 0; cursor: pointer; font-family: inherit; font-size: 12px">{{ t.rs }}</button>
+<div style="text-align: center; color: #555555; font-size: 14px; min-height: 21px"><sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}"><span>{{ t.k65 }}</span></sc-if><sc-if value="{{ showNoPay }}" hint-placeholder-val="{{ false }}"><span>{{ t.np }}</span></sc-if><sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><span style="color: #0a0a0a; font-weight: 500">{{ t.k66 }}</span></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #e2e2e2; padding-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ rate }} × {{ nights }} {{ t.nn }}</span><span>{{ sub }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ t.cf }}</span><span>€ [..]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #e2e2e2; padding-top: 16px; font-size: 19px; font-weight: 500"><span>{{ t.tot }}</span><span>{{ total }}</span></div>
+<div style="color: #555555; font-size: 13px">{{ t.cp }}</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</sc-if>
+</header>
+
+<section id="woning" class="sec">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px; margin-bottom: 64px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">{{ t.k12 }}</h2>
+<a class="lb" href="#contact">{{ t.k21 }}</a>
+</div>
+<p class="fd" style="margin: 0 0 80px; max-width: 920px; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; letter-spacing: -0.01em">{{ t.k22 }}</p>
+<div class="g4 g3 fd">
+<div style="border-top: 1px solid #0a0a0a; padding-top: 16px; display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #666666">{{ t.k23 }}</div><div style="font-size: 38px; line-height: 1.1">52 m²</div></div>
+<div style="border-top: 1px solid #0a0a0a; padding-top: 16px; display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #666666">{{ t.k24 }}</div><div style="font-size: 38px; line-height: 1.1">1 / 1</div></div>
+<div style="border-top: 1px solid #0a0a0a; padding-top: 16px; display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #666666">{{ t.k27 }}</div><div style="font-size: 38px; line-height: 1.1">{{ t.k28 }}</div></div>
+</div>
+</section>
+
+<section id="galerij" style="display: flex; flex-direction: column; gap: 16px">
+<div class="sec" style="padding-top: 0; padding-bottom: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">{{ t.k13 }}</h2>
+<span class="lb" style="color: #666666">{{ t.k29 }}</span>
+</div>
+</div>
+<img class="fd p" src="assets/3c3ab8d21e71.jpg" alt="Woonkamer met eettafel" style="width: 100%; aspect-ratio: 3 / 1; background: #ececec; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<div class="fd" style="display: grid; grid-template-columns: 5fr 7fr; gap: 16px">
+<img class="p" src="assets/8c4e1f5fc60d.jpg" alt="Zithoek bij het raam" style="width: 100%; height: 460px; background: #e4e4e4; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<img class="p" src="assets/8898e1308325.jpg" alt="Woonkamer" style="width: 100%; height: 460px; background: #ececec; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+</div>
+<div class="fd" style="display: grid; grid-template-columns: 7fr 5fr; gap: 16px">
+<img class="p" src="assets/28b900167683.jpg" alt="Keuken" style="width: 100%; height: 460px; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/2203b1ae3b15.jpg" alt="Slaapkamer" style="width: 100%; height: 460px; background: #e4e4e4; object-fit: cover; display: block">
+</div>
+<div class="fd" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<img class="p" src="assets/2cd3f5078f0a.jpg" alt="Dakterras" style="width: 100%; height: 460px; background: #e4e4e4; object-fit: cover; display: block">
+<img class="p" src="assets/bf0d691300b0.jpg" alt="Uitzicht" style="width: 100%; height: 460px; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/1f12cd623277.jpg" alt="Open haard" style="width: 100%; height: 460px; background: #e4e4e4; object-fit: cover; display: block">
+</div>
+<div class="fd" style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px">
+<div style="aspect-ratio: 3 / 1; background: #0a0a0a; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#ffffff" stroke-width="1"><circle cx="28" cy="28" r="27"></circle><path d="M24 20l12 8-12 8z"></path></svg>
+<div class="lb">{{ t.k30 }}</div>
+</div>
+</div>
+</section>
+
+<section id="kenmerken" class="sec">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px; margin-bottom: 64px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">{{ t.k14 }}</h2>
+<a class="lb" href="#plattegrond">{{ t.x0 }}</a>
+</div>
+<div class="g4">
+<div class="fd" style="display: flex; flex-direction: column; gap: 20px">
+<img class="p" src="assets/bae838baa965.jpg" alt="Schouw met spiegel" style="width: 100%; aspect-ratio: 3 / 4; background: #ececec; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">01</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 400; line-height: 1.15">{{ t.k34 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k35 }}</p>
+</div>
+<div class="fd" style="display: flex; flex-direction: column; gap: 20px">
+<img class="p" src="assets/28b900167683.jpg" alt="Keuken" style="width: 100%; aspect-ratio: 4 / 3; background: #e4e4e4; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">02</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 400; line-height: 1.15">{{ t.k36 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k37 }}</p>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #e2e2e2">
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="1.5"></rect><path d="M3.5 8h17M7 5.5h2M12 5.5h2"></path><rect x="7" y="11" width="10" height="6.5"></rect></svg>{{ t.q1 }}</div>
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 21V8a5 5 0 0 1 10 0v2M4 21h4M14.5 10h3M16 14v2"></path></svg>{{ t.q2 }}</div>
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"></path></svg>{{ t.q3 }}</div>
+</div>
+</div>
+<div class="fd" style="display: flex; flex-direction: column; gap: 20px">
+<img class="p" src="assets/2203b1ae3b15.jpg" alt="Slaapkamer" style="width: 100%; aspect-ratio: 3 / 4; background: #ececec; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">03</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 400; line-height: 1.15">{{ t.k38 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k39 }}</p>
+</div>
+<div class="fd" style="display: flex; flex-direction: column; gap: 20px">
+<img class="p" src="assets/2cd3f5078f0a.jpg" alt="Dakterras" style="width: 100%; aspect-ratio: 4 / 3; background: #e4e4e4; color: #666666; font-size: 13px; display: flex; align-items: center; justify-content: center; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">04</div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 400; line-height: 1.15">{{ t.k40 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k41a }}</p>
+<div style="display: flex; flex-direction: column; gap: 10px; color: #555555">
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14a7 7 0 0 1-14 0zM9 16.5 7 21M15 16.5l2 4.5M9 3v3M12 4v3M15 3v3"></path></svg>{{ t.o1 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"></path></svg>{{ t.o2 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 10.5h16M3 14h18M6 14v6M18 14v6M6 7v7M18 7v7"></path></svg>{{ t.o3 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>{{ t.o4 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"></path></svg>{{ t.o5 }}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="plattegrond" class="sec" style="padding-top: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px; margin-bottom: 64px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">{{ t.k16 }}</h2>
+
+</div>
+<div class="fd" style="width: 100%; background: #f4f4f4">
+<div style="position: relative; width: 100%; aspect-ratio: 1312 / 780; overflow: hidden; background: #e9e9e9">
+<div data-map data-static style="position: absolute; inset: 0"></div>
+<div style="position: absolute; left: 20px; bottom: 32px; right: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; pointer-events: none">
+<div style="pointer-events: auto; background: #ffffff; color: #0a0a0a; padding: 16px 20px; border-radius: 10px; max-width: 360px; box-shadow: 0 2px 14px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ noSpot }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px">{{ t.mh }}</span></sc-if>
+<sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 19px; line-height: 1.2"><span style="font-weight: 600">{{ act.n }}</span> · {{ act.name }}</div>
+<div class="lb" style="display: flex; flex-wrap: wrap; gap: 6px 16px; color: #333333; font-size: 10px"><span style="display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>{{ act.walk }}</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>{{ act.bike }}</span></div>
+<div style="font-size: 11px; color: #666666">{{ t.est }}</div>
+</div></sc-if>
+</div>
+<sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}"><button class="lb" type="button" onClick="{{ resetMap }}" style="pointer-events: auto; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #0a0a0a; color: #ffffff; font-family: inherit; font-size: 10px; cursor: pointer; white-space: nowrap">{{ t.ra }}</button></sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; padding: 20px 0 0; font-size: 15px; line-height: 1.3; background: #ffffff"><sc-for list="{{ spots }}" as="sp" hint-placeholder-count="20"><button type="button" onClick="{{ sp.pick }}" style="display: flex; gap: 10px; min-height: 44px; align-items: center; padding: 6px 0; border: 0; border-top: 1px solid #e2e2e2; background: none; color: #0a0a0a; font: inherit; font-weight: {{ sp.fw }}; text-align: left; cursor: pointer"><span style="font-weight: 600; min-width: 20px">{{ sp.n }}</span><span>{{ sp.name }}</span></button></sc-for></div>
+</div>
+</section>
+
+<section id="buurt" class="sec" style="padding-top: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px; margin-bottom: 64px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">{{ t.k17 }}</h2>
+<span class="lb" style="color: #666666">Jordaan · 1015 JV</span>
+</div>
+<div class="g2 fd">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; grid-auto-rows: 1fr" class="bc">
+<img class="p" src="assets/74655af2514b.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/03729585af41.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+<img class="p" src="assets/ff9953780e9e.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/0a427e78f3c5.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+<img class="p" src="assets/41a1115203c1.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/f11325624d8c.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+</div>
+<div style="display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: 26px; line-height: 1.25; letter-spacing: -0.01em">{{ t.k43 }}</p>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Noordermarkt <span style="color: #666666">· {{ t.sat }}</span></span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>2 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Lindengracht <span style="color: #666666">· {{ t.sat }}</span></span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>2 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Brouwersgracht</span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>5 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Westerpark</span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>18 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>5 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Anne Frank Huis</span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>10 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>4 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2"><span>Amsterdam Centraal</span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>17 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>5 min</span></span></div>
+<div style="display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid #e2e2e2; border-bottom: 1px solid #e2e2e2"><span>Van Gogh Museum</span><span class="lb" style="color: #666666; display: inline-flex; align-items: center; gap: 22px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>41 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>11 min</span></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="voorwaarden" class="sec" style="padding-top: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #e2e2e2; padding-top: 24px; margin-bottom: 48px">
+<h2 style="margin: 0; font-size: 34px; font-weight: 400; letter-spacing: -0.01em">Voorzieningen in het appartement</h2>
+<a class="lb" href="#contact">{{ t.k21 }}</a>
+</div>
+<div class="fd" style="display: flex; flex-direction: column">
+
+
+
+
+
+
+<div class="g4" style="gap: 0 32px; font-size: 19px">
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" r=".6"></circle></svg>Gratis wifi</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"></path></svg>Gratis koffie en thee</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><circle cx="12" cy="13.5" r="4.5"></circle><path d="M7 6h3"></path></svg>Wasmachine</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><circle cx="12" cy="13.5" r="4.5"></circle><path d="M9.5 13.5c1-1.2 1.6 1.2 2.5 0s1.6 1.2 2.5 0M16 6h1"></path></svg>Droger</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="1"></rect><path d="M8 20.5h8"></path></svg>TV met Netflix, HBO, Prime en YouTube</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="1.5"></rect><path d="M3.5 8h17M7 5.5h2M12 5.5h2"></path><rect x="7" y="11" width="10" height="6.5"></rect></svg>Oven</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 21V8a5 5 0 0 1 10 0v2M4 21h4M14.5 10h3M16 14v2"></path></svg>Quooker-kraan</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V7a4 4 0 0 1 8 0M9 11a4 4 0 0 1 8 0zM10.5 14v1M13 14v2M15.5 14v1M10.5 18v1M15.5 18v1"></path></svg>Regendouche</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M7 5v14h10V5M7 15.5h10"></path></svg>Handdoeken</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"></circle><path d="M13.5 6.5 20 5v8l-6.5-1.5M7.5 14 9 21h3l-1-7"></path></svg>Haarföhn</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v9M8 21h8"></path></svg>Buitenpatio</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14a7 7 0 0 1-14 0zM9 16.5 7 21M15 16.5l2 4.5M9 3v3M12 4v3M15 3v3"></path></svg>BBQ</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="1.5"></rect><circle cx="12" cy="14.5" r="3.5"></circle><circle cx="12" cy="6.5" r="1"></circle></svg>Sonos-muziekinstallatie</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M5.5 8v12M18.5 8v12"></path></svg>Eettafel voor 5 personen</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 10.5h16M3 14h18M6 14v6M18 14v6M6 7v7M18 7v7"></path></svg>Buitenbankje</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"></circle><path d="M11.2 12.3 20 3.5M16 7.5l3 3M13.5 10l2 2"></path></svg>Self check-in</div>
+<div style="border-top: 1px solid #e2e2e2; padding: 16px 0" class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6.5" cy="10.5" r="1.6"></circle><circle cx="10" cy="6.5" r="1.6"></circle><circle cx="14" cy="6.5" r="1.6"></circle><circle cx="17.5" cy="10.5" r="1.6"></circle><path d="M12 12c-2.5 0-5 3-5 5.5 0 1.5 1.2 2.3 2.5 2.3 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.8 2.5-2.3 0-2.5-2.5-5.5-5-5.5z"></path></svg>1 huisdier toegestaan</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="sec" style="background: #1c1c1c; color: #ffffff">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 56px">
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 60px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em">{{ t.k55 }}</h2></sc-if>
+</div>
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ true }}"><div class="bk">
+<div style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 32px; border-radius: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 30px; line-height: 1.1; letter-spacing: -0.015em">{{ nightsTitle }}</div><div style="color: #555555; font-size: 15px">{{ rangeLabel }}</div></div>
+<div style="display: flex; gap: 8px; flex-shrink: 0"><button type="button" aria-label="Vorige maand" disabled="{{ atStart }}" onClick="{{ prev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">←</button><button type="button" aria-label="Volgende maand" onClick="{{ next }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">→</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 40px; border-top: 1px solid #ececec; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel2 }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days2 }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid #ececec; padding-top: 8px">
+<span style="color: #555555; font-size: 13px">{{ t.ms }}</span>
+<button type="button" onClick="{{ clearDates }}" style="height: 44px; padding: 0; background: none; border: 0; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ t.cl }}</button>
+</div>
+</div>
+<form onSubmit="{{ book }}" style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 32px; border-radius: 16px; box-shadow: 0 6px 28px rgba(0,0,0,0.28)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 34px; line-height: 1; letter-spacing: -0.02em">{{ rate }}</span><span style="color: #555555; font-size: 15px">{{ t.pn2 }}</span></span><span class="lb" style="font-size: 10px; color: #555555">{{ nightsShort }}</span></div>
+<div style="border: 1px solid #b0b0b0; border-radius: 12px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k58 }}</span><span style="font-size: 15px; color: {{ inFg }}">{{ inLabel }}</span></div>
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k59 }}</span><span style="font-size: 15px; color: {{ outFg }}">{{ outLabel }}</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-top: 1px solid #b0b0b0"><span style="display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k60 }}</span><span style="font-size: 15px">{{ guestsLabel }}</span></span><span style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Minder gasten" onClick="{{ less }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">−</button><button type="button" aria-label="Meer gasten" onClick="{{ more }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">+</button></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #b0b0b0">
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k62 }}</span><input type="text" name="naam" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k63 }}</span><input type="email" name="email" autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="lb" type="submit" style="height: 56px; border-radius: 999px; background: #0a0a0a; color: #ffffff; border: 0; cursor: pointer; font-family: inherit; font-size: 12px">{{ t.rs }}</button>
+<div style="text-align: center; color: #555555; font-size: 14px; min-height: 21px"><sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}"><span>{{ t.k65 }}</span></sc-if><sc-if value="{{ showNoPay }}" hint-placeholder-val="{{ false }}"><span>{{ t.np }}</span></sc-if><sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><span style="color: #0a0a0a; font-weight: 500">{{ t.k66 }}</span></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #e2e2e2; padding-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ rate }} × {{ nights }} {{ t.nn }}</span><span>{{ sub }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ t.cf }}</span><span>€ [..]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #e2e2e2; padding-top: 16px; font-size: 19px; font-weight: 500"><span>{{ t.tot }}</span><span>{{ total }}</span></div>
+<div style="color: #555555; font-size: 13px">{{ t.cp }}</div>
+</div>
+</form>
+</div></sc-if>
+</section>
+
+<section id="bericht" class="sc" style="position: relative; height: 900px; overflow: hidden; border-top: 1px solid #e2e2e2">
+<img class="p" src="assets/d3ddf5810437.jpg" alt="Ornament" style="position: absolute; left: 0.5%; top: 130px; width: 24%; aspect-ratio: 3 / 4.6; object-fit: cover; display: block">
+<img class="p" src="assets/1f12cd623277.jpg" alt="Open haard" style="position: absolute; left: 32%; top: 50px; width: 16%; aspect-ratio: 3 / 4; object-fit: cover; display: block">
+<img class="p" src="assets/bf0d691300b0.jpg" alt="Uitzicht" style="position: absolute; left: 63%; top: 500px; width: 17.5%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<img class="p" src="assets/853b59082410.jpg" alt="Dakterras" style="position: absolute; right: 1%; top: 120px; width: 14.5%; aspect-ratio: 3 / 4; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; font-size: clamp(52px, 7vw, 100px); font-weight: 600; line-height: 1; pointer-events: none"><span style="position: absolute; left: 2.5%; top: 86px">G</span><span style="position: absolute; left: 50.5%; top: 78px">O</span><span style="position: absolute; right: 13.5%; top: 36px">U</span><span style="position: absolute; left: 23%; top: 596px">D</span><span style="position: absolute; left: 34%; top: 756px">S</span><span style="position: absolute; left: 78.5%; top: 452px">B</span><span style="position: absolute; left: 45%; top: 282px">L</span><span style="position: absolute; left: 87%; top: 620px">O</span><span style="position: absolute; left: 9%; top: 736px">E</span><span style="position: absolute; left: 64.5%; top: 216px">M</span></div>
+<div style="position: absolute; left: 50%; top: 428px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 24px; width: 340px; max-width: 86%">
+<h2 style="margin: 0; font-size: 28px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap">{{ t.k73 }}</h2>
+<form onSubmit="{{ join }}" style="display: flex; align-items: center; width: 100%; box-sizing: border-box; height: 56px; padding: 0 6px 0 24px; border: 1px solid #cfcfcf; border-radius: 999px; background: #ffffff">
+<input type="email" name="email" aria-label="E-mailadres" placeholder="E-MAIL…" autocomplete="email" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 13px; letter-spacing: 0.08em; color: #0a0a0a">
+<button class="btn lb" type="submit" style="height: 44px; padding: 0 20px; background: #0a0a0a; color: #ffffff; border: 0; cursor: pointer; font-family: inherit">{{ t.k74 }}</button>
+</form>
+<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}"><span class="lb" style="color: #555555">{{ t.k75 }}</span></sc-if>
+</div>
+</section>
+
+<footer style="background: #0a0a0a; color: #ffffff; padding: 64px 64px 40px" class="hpad">
+<div class="g2" style="align-items: center">
+<a class="flogo" href="#top" aria-label="Goudsbloem 15" style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 0.9em; font-size: 20px; white-space: nowrap; line-height: 1"><span style="font-weight: 600; letter-spacing: 0.38em; margin-right: -0.38em">GOUDSBLOEM</span><span aria-hidden="true" style="width: 1px; height: 1.9em; background: currentColor; opacity: 0.6"></span><span style="font-weight: 300; letter-spacing: 0.12em">15</span></span></a>
+<div class="fcols" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr) auto; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #9a9a9a">{{ t.k12 }}</div><a href="#galerij">{{ t.k13 }}</a><a href="#plattegrond">{{ t.k16 }}</a><a href="#voorwaarden">Voorzieningen</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #9a9a9a">{{ t.k1 }}</div><div>[Naam]<br>[telefoon]<br>[e-mail]</div><a href="#contact" onClick="{{ showBook }}">{{ t.k45 }}</a></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><div class="lb" style="color: #9a9a9a">{{ t.k76 }}</div><div>Eerste Goudsbloemdwarsstraat 15-AH<br>1015 JV Amsterdam</div><div style="display: flex; gap: 10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Eerste+Goudsbloemdwarsstraat+15-AH+1015+JV+Amsterdam" target="_blank" rel="noopener" aria-label="Google Maps" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #555555; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg></a><a href="https://maps.apple.com/?q=Eerste+Goudsbloemdwarsstraat+15-AH+1015+JV+Amsterdam" target="_blank" rel="noopener" aria-label="Apple Maps" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #555555; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg></a></div></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start"><div class="lb" style="color: #9a9a9a; margin-bottom: 2px">{{ t.lg }}</div><button class="lb" type="button" onClick="{{ pk.nl }}" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ lbd.nl }}; color: {{ lf.nl }}; cursor: pointer; font-family: inherit; white-space: nowrap"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#ffffff"></rect><rect width="20" height="4.67" fill="#AE1C28"></rect><rect y="9.33" width="20" height="4.67" fill="#21468B"></rect></svg>Nederlands</button><button class="lb" type="button" onClick="{{ pk.en }}" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ lbd.en }}; color: {{ lf.en }}; cursor: pointer; font-family: inherit; white-space: nowrap"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"></rect><path d="M0 0L20 14M20 0L0 14" stroke="#ffffff" stroke-width="3"></path><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1"></path><path d="M10 0V14M0 7H20" stroke="#ffffff" stroke-width="4.6"></path><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.8"></path></svg>English</button><button class="lb" type="button" onClick="{{ pk.es }}" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ lbd.es }}; color: {{ lf.es }}; cursor: pointer; font-family: inherit; white-space: nowrap"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"></rect><rect y="3.5" width="20" height="7" fill="#F1BF00"></rect></svg>Español</button><button class="lb" type="button" onClick="{{ pk.de }}" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ lbd.de }}; color: {{ lf.de }}; cursor: pointer; font-family: inherit; white-space: nowrap"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#DD0000"></rect><rect width="20" height="4.67" fill="#000000"></rect><rect y="9.33" width="20" height="4.67" fill="#FFCE00"></rect></svg>Deutsch</button></div>
+</div>
+</div>
+<div class="lb" style="color: #8c8c8c; margin-top: 88px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><span>© 2026 Goudsbloem 15</span></div>
+</footer>
+
+</div>
+</template>
+<template id="tpl-m">
+<div style="width: 390px; box-sizing: border-box; font-family: 'Jost', 'Futura', sans-serif; color: #0a0a0a; background: #ffffff; font-size: 16px; line-height: 1.55">
+
+<header style="position: relative; height: 680px; background: #0a0a0a; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<img class="p" src="assets/2ee4dc53b586.jpg" alt="Woonkamer" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #1c1c1c; color: #777777; display: flex; align-items: center; justify-content: center; font-size: 12px; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(0,0,0,0.5); pointer-events: none"></div>
+<nav style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px">
+<button class="lb" type="button" onClick="{{ toggleMenu }}" style="background: none; border: 0; color: #ffffff; padding: 16px 0; font-family: inherit; font-size: 10px">{{ t.k0 }}</button>
+<a href="#top" aria-label="Goudsbloem 15"><span style="display: inline-flex; align-items: center; gap: 0.9em; font-size: 11px; white-space: nowrap; line-height: 1"><span style="font-weight: 600; letter-spacing: 0.38em; margin-right: -0.38em">GOUDSBLOEM</span><span aria-hidden="true" style="width: 1px; height: 1.9em; background: currentColor; opacity: 0.6"></span><span style="font-weight: 300; letter-spacing: 0.12em">15</span></span></a>
+<a class="lb" href="#m-contact" style="padding: 16px 0; font-size: 10px">{{ t.k1 }}</a>
+</nav>
+<div style="position: relative; display: flex; flex-direction: column; gap: 24px; padding: 24px 24px 32px">
+<div class="lb" style="color: #d0d0d0; font-size: 10px">{{ t.k3 }}</div>
+<h1 style="margin: 0; font-size: 44px; font-weight: 400; line-height: 1.04; letter-spacing: -0.02em">{{ t.k6 }}</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a class="btn lb" href="#m-contact" onClick="{{ openBook }}" style="background: #ffffff; color: #0a0a0a">{{ t.k7 }}</a>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #0a0a0a; display: flex; flex-direction: column; padding: 12px 24px 32px; gap: 32px">
+<button class="lb" type="button" onClick="{{ toggleMenu }}" style="background: none; border: 0; color: #ffffff; padding: 16px 0; align-self: flex-start; font-family: inherit; font-size: 10px">{{ t.k11 }}</button>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em">
+<a href="#m-woning" onClick="{{ toggleMenu }}">{{ t.k12 }}</a>
+<a href="#m-contact" onClick="{{ openBook }}">{{ t.k19 }}</a>
+</div>
+<div style="margin-top: auto"><div style="display: flex; gap: 4px"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="4"><button class="lb" type="button" aria-label="{{ l.name }}" onClick="{{ l.pick }}" style="min-width: 44px; height: 44px; padding: 0; background: none; border: 0; border-bottom: 1px solid {{ l.bd }}; color: {{ l.fg }}; cursor: pointer; font-family: inherit">{{ l.code }}</button></sc-for></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ bookOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 4; background: rgba(0,0,0,0.6); padding: 12px; overflow-y: auto">
+<div role="dialog" aria-modal="true" aria-label="{{ t.k55 }}" style="box-sizing: border-box; background: #1c1c1c; color: #ffffff; border-radius: 6px; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em">{{ t.k55 }}</h2>
+<button class="lb" type="button" onClick="{{ closeBook }}" style="background: none; border: 0; color: #ffffff; height: 44px; padding: 0; font-family: inherit; font-size: 10px; cursor: pointer">{{ t.k11 }}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 18px 14px; border-radius: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 24px; line-height: 1.1; letter-spacing: -0.015em">{{ nightsTitle }}</div><div style="color: #555555; font-size: 15px">{{ rangeLabel }}</div></div>
+<div style="display: flex; gap: 8px; flex-shrink: 0"><button type="button" aria-label="Vorige maand" disabled="{{ atStart }}" onClick="{{ prev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">←</button><button type="button" aria-label="Volgende maand" onClick="{{ next }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">→</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 40px; border-top: 1px solid #ececec; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid #ececec; padding-top: 8px">
+<span style="color: #555555; font-size: 13px">{{ t.ms }}</span>
+<button type="button" onClick="{{ clearDates }}" style="height: 44px; padding: 0; background: none; border: 0; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ t.cl }}</button>
+</div>
+</div>
+<form onSubmit="{{ book }}" style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 22px 18px; border-radius: 16px; box-shadow: 0 6px 28px rgba(0,0,0,0.28)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 34px; line-height: 1; letter-spacing: -0.02em">{{ rate }}</span><span style="color: #555555; font-size: 15px">{{ t.pn2 }}</span></span><span class="lb" style="font-size: 10px; color: #555555">{{ nightsShort }}</span></div>
+<div style="border: 1px solid #b0b0b0; border-radius: 12px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k58 }}</span><span style="font-size: 15px; color: {{ inFg }}">{{ inLabel }}</span></div>
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k59 }}</span><span style="font-size: 15px; color: {{ outFg }}">{{ outLabel }}</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-top: 1px solid #b0b0b0"><span style="display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k60 }}</span><span style="font-size: 15px">{{ guestsLabel }}</span></span><span style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Minder gasten" onClick="{{ less }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">−</button><button type="button" aria-label="Meer gasten" onClick="{{ more }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">+</button></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #b0b0b0">
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k62 }}</span><input type="text" name="naam" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k63 }}</span><input type="email" name="email" autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="lb" type="submit" style="height: 56px; border-radius: 999px; background: #0a0a0a; color: #ffffff; border: 0; cursor: pointer; font-family: inherit; font-size: 12px">{{ t.rs }}</button>
+<div style="text-align: center; color: #555555; font-size: 14px; min-height: 21px"><sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}"><span>{{ t.k65 }}</span></sc-if><sc-if value="{{ showNoPay }}" hint-placeholder-val="{{ false }}"><span>{{ t.np }}</span></sc-if><sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><span style="color: #0a0a0a; font-weight: 500">{{ t.k66 }}</span></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #e2e2e2; padding-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ rate }} × {{ nights }} {{ t.nn }}</span><span>{{ sub }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ t.cf }}</span><span>€ [..]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #e2e2e2; padding-top: 16px; font-size: 19px; font-weight: 500"><span>{{ t.tot }}</span><span>{{ total }}</span></div>
+<div style="color: #555555; font-size: 13px">{{ t.cp }}</div>
+</div>
+</form>
+</div>
+</div>
+</sc-if>
+</header>
+
+<section id="m-woning" class="sec">
+<div class="hd"><h2>{{ t.k12 }}</h2><a class="lb" href="#m-contact">{{ t.k21 }}</a></div>
+<p style="margin: 0 0 40px; font-size: 22px; line-height: 1.28; letter-spacing: -0.01em">{{ t.k22 }}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px">
+<div style="border-top: 1px solid #0a0a0a; padding-top: 12px; display: flex; flex-direction: column; gap: 8px"><div class="lb" style="color: #666666; font-size: 10px">{{ t.k23 }}</div><div style="font-size: 24px; line-height: 1.15">52 m²</div></div>
+<div style="border-top: 1px solid #0a0a0a; padding-top: 12px; display: flex; flex-direction: column; gap: 8px"><div class="lb" style="color: #666666; font-size: 10px">{{ t.k24 }}</div><div style="font-size: 24px; line-height: 1.15">1 / 1</div></div>
+<div style="border-top: 1px solid #0a0a0a; padding-top: 12px; display: flex; flex-direction: column; gap: 8px"><div class="lb" style="color: #666666; font-size: 10px">{{ t.k27 }}</div><div style="font-size: 24px; line-height: 1.15">{{ t.k28 }}</div></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 0 24px"><div class="hd" style="margin-bottom: 14px"><h2>{{ t.k13 }}</h2><span class="lb" style="color: #666666; font-size: 10px">{{ t.k29 }}</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<img class="ph p" src="assets/3c3ab8d21e71.jpg" alt="Woonkamer met eettafel" style="grid-column: 1 / -1; height: 220px; background: #ececec; object-fit: cover; display: block">
+<img class="ph p" src="assets/8c4e1f5fc60d.jpg" alt="Zithoek bij het raam" style="height: 170px; background: #e4e4e4; object-fit: cover; display: block">
+<img class="ph p" src="assets/8898e1308325.jpg" alt="Woonkamer" style="height: 170px; background: #ececec; object-fit: cover; display: block">
+<img class="ph p" src="assets/28b900167683.jpg" alt="Keuken" style="height: 170px; background: #ececec; object-fit: cover; display: block">
+<img class="ph p" src="assets/2203b1ae3b15.jpg" alt="Slaapkamer" style="height: 170px; background: #e4e4e4; object-fit: cover; display: block">
+<img class="ph p" src="assets/2cd3f5078f0a.jpg" alt="Dakterras" style="grid-column: 1 / -1; height: 170px; background: #ececec; object-fit: cover; display: block">
+
+</div>
+</section>
+
+<section class="sec">
+<div class="hd"><h2>{{ t.k14 }}</h2><span class="lb" style="color: #666666; font-size: 10px">01 – 04</span></div>
+<div style="display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img class="ph p" src="assets/bae838baa965.jpg" alt="Schouw met spiegel" style="height: 300px; background: #ececec; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">01</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.15">{{ t.k34 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k35 }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img class="ph p" src="assets/28b900167683.jpg" alt="Keuken" style="height: 240px; background: #e4e4e4; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">02</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.15">{{ t.k36 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k37 }}</p>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #e2e2e2">
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="1.5"></rect><path d="M3.5 8h17M7 5.5h2M12 5.5h2"></path><rect x="7" y="11" width="10" height="6.5"></rect></svg>{{ t.q1 }}</div>
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 21V8a5 5 0 0 1 10 0v2M4 21h4M14.5 10h3M16 14v2"></path></svg>{{ t.q2 }}</div>
+<div class="am" style="border-top: 1px solid #e2e2e2; padding: 12px 0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"></path></svg>{{ t.q3 }}</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img class="ph p" src="assets/2203b1ae3b15.jpg" alt="Slaapkamer" style="height: 300px; background: #ececec; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">03</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.15">{{ t.k38 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k39 }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img class="ph p" src="assets/2cd3f5078f0a.jpg" alt="Dakterras" style="height: 240px; background: #e4e4e4; object-fit: cover; display: block">
+<div class="lb" style="color: #666666">04</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.15">{{ t.k40 }}</h3>
+<p style="margin: 0; color: #555555">{{ t.k41a }}</p>
+<div style="display: flex; flex-direction: column; gap: 10px; color: #555555">
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14a7 7 0 0 1-14 0zM9 16.5 7 21M15 16.5l2 4.5M9 3v3M12 4v3M15 3v3"></path></svg>{{ t.o1 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"></path></svg>{{ t.o2 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 10.5h16M3 14h18M6 14v6M18 14v6M6 7v7M18 7v7"></path></svg>{{ t.o3 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>{{ t.o4 }}</div>
+<div class="am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"></path></svg>{{ t.o5 }}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 0">
+<div class="hd"><h2>{{ t.k16 }}</h2></div>
+<div style="width: 100%; background: #f4f4f4">
+<div style="position: relative; width: 100%; aspect-ratio: 440 / 566; overflow: hidden; background: #e9e9e9">
+<div data-map data-static style="position: absolute; inset: 0"></div>
+<div style="position: absolute; left: 10px; bottom: 26px; right: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; pointer-events: none">
+<div style="pointer-events: auto; background: #ffffff; color: #0a0a0a; padding: 10px 12px; border-radius: 10px; max-width: 240px; box-shadow: 0 2px 14px rgba(0,0,0,0.18); display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ noSpot }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px">{{ t.mh }}</span></sc-if>
+<sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; line-height: 1.2"><span style="font-weight: 600">{{ act.n }}</span> · {{ act.name }}</div>
+<div class="lb" style="display: flex; flex-wrap: wrap; gap: 6px 16px; color: #333333; font-size: 10px"><span style="display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>{{ act.walk }}</span><span style="display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>{{ act.bike }}</span></div>
+<div style="font-size: 11px; color: #666666">{{ t.est }}</div>
+</div></sc-if>
+</div>
+<sc-if value="{{ hasSpot }}" hint-placeholder-val="{{ false }}"><button class="lb" type="button" onClick="{{ resetMap }}" style="pointer-events: auto; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #0a0a0a; color: #ffffff; font-family: inherit; font-size: 10px; cursor: pointer; white-space: nowrap">{{ t.ra }}</button></sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding: 14px 0 0; font-size: 13px; line-height: 1.3; background: #ffffff"><sc-for list="{{ spots }}" as="sp" hint-placeholder-count="20"><button type="button" onClick="{{ sp.pick }}" style="display: flex; gap: 10px; min-height: 44px; align-items: center; padding: 6px 0; border: 0; border-top: 1px solid #e2e2e2; background: none; color: #0a0a0a; font: inherit; font-weight: {{ sp.fw }}; text-align: left; cursor: pointer"><span style="font-weight: 600; min-width: 20px">{{ sp.n }}</span><span>{{ sp.name }}</span></button></sc-for></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 0">
+<div class="hd"><h2>{{ t.k17 }}</h2><span class="lb" style="color: #666666; font-size: 10px">Jordaan</span></div>
+<p style="margin: 0 0 28px; font-size: 22px; line-height: 1.28; letter-spacing: -0.01em">{{ t.k43 }}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 28px">
+<img class="p" src="assets/74655af2514b.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/03729585af41.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+<img class="p" src="assets/ff9953780e9e.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/0a427e78f3c5.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+<img class="p" src="assets/41a1115203c1.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #ececec; object-fit: cover; display: block">
+<img class="p" src="assets/f11325624d8c.jpg" alt="" style="width: 100%; aspect-ratio: 1 / 1; background: #e4e4e4; object-fit: cover; display: block">
+</div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #e2e2e2">
+<div class="row"><span>Noordermarkt <span style="color: #666666">· {{ t.sat }}</span></span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>2 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div class="row"><span>Lindengracht <span style="color: #666666">· {{ t.sat }}</span></span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>2 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div class="row"><span>Brouwersgracht</span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>5 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>1 min</span></span></div>
+<div class="row"><span>Westerpark</span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>18 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>5 min</span></span></div>
+<div class="row"><span>Anne Frank Huis</span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>10 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>4 min</span></span></div>
+<div class="row"><span>Amsterdam Centraal</span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>17 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>5 min</span></span></div>
+<div class="row"><span>Van Gogh Museum</span><span class="lb" style="color: #666666; font-size: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0"><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.wk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="13" cy="4.5" r="1.7"></circle><path d="M13 8.5l-3.2 2.3v3.4M13 8.5l1.6 3.8 3 1.4M12.6 12.8l-1.4 3.6-3 4.4M11.8 15.4l2.6 2.4v3.6"></path></svg>41 min</span><span style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg role="img" aria-label="{{ t.bk }}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="5.8" cy="16.5" r="3.6"></circle><circle cx="18.2" cy="16.5" r="3.6"></circle><path d="M5.8 16.5l4-7.5h5.4l3 7.5M9.8 9l3.6 7.5M13.6 6.2h2.4"></path></svg>11 min</span></span></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 0">
+<div class="hd" style="margin-bottom: 16px"><h2>Voorzieningen in het appartement</h2></div>
+<div style="display: flex; flex-direction: column">
+
+
+
+
+
+
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #e2e2e2">
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19" r=".6"></circle></svg>Gratis wifi</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"></path></svg>Gratis koffie en thee</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><circle cx="12" cy="13.5" r="4.5"></circle><path d="M7 6h3"></path></svg>Wasmachine</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><circle cx="12" cy="13.5" r="4.5"></circle><path d="M9.5 13.5c1-1.2 1.6 1.2 2.5 0s1.6 1.2 2.5 0M16 6h1"></path></svg>Droger</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="1"></rect><path d="M8 20.5h8"></path></svg>TV met Netflix, HBO, Prime en YouTube</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="1.5"></rect><path d="M3.5 8h17M7 5.5h2M12 5.5h2"></path><rect x="7" y="11" width="10" height="6.5"></rect></svg>Oven</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 21V8a5 5 0 0 1 10 0v2M4 21h4M14.5 10h3M16 14v2"></path></svg>Quooker-kraan</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V7a4 4 0 0 1 8 0M9 11a4 4 0 0 1 8 0zM10.5 14v1M13 14v2M15.5 14v1M10.5 18v1M15.5 18v1"></path></svg>Regendouche</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M7 5v14h10V5M7 15.5h10"></path></svg>Handdoeken</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"></circle><path d="M13.5 6.5 20 5v8l-6.5-1.5M7.5 14 9 21h3l-1-7"></path></svg>Haarföhn</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v9M8 21h8"></path></svg>Buitenpatio</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14a7 7 0 0 1-14 0zM9 16.5 7 21M15 16.5l2 4.5M9 3v3M12 4v3M15 3v3"></path></svg>BBQ</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="1.5"></rect><circle cx="12" cy="14.5" r="3.5"></circle><circle cx="12" cy="6.5" r="1"></circle></svg>Sonos-muziekinstallatie</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M5.5 8v12M18.5 8v12"></path></svg>Eettafel voor 5 personen</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 10.5h16M3 14h18M6 14v6M18 14v6M6 7v7M18 7v7"></path></svg>Buitenbankje</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"></circle><path d="M11.2 12.3 20 3.5M16 7.5l3 3M13.5 10l2 2"></path></svg>Self check-in</div>
+<div class="row am"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6.5" cy="10.5" r="1.6"></circle><circle cx="10" cy="6.5" r="1.6"></circle><circle cx="14" cy="6.5" r="1.6"></circle><circle cx="17.5" cy="10.5" r="1.6"></circle><path d="M12 12c-2.5 0-5 3-5 5.5 0 1.5 1.2 2.3 2.5 2.3 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.3 0 2.5-.8 2.5-2.3 0-2.5-2.5-5.5-5-5.5z"></path></svg>1 huisdier toegestaan</div>
+</div>
+</div>
+</section>
+
+<section id="m-contact" class="sec" style="background: #1c1c1c; color: #ffffff; display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; font-size: 38px; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em">{{ t.k55 }}</h2></sc-if>
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 18px 14px; border-radius: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 24px; line-height: 1.1; letter-spacing: -0.015em">{{ nightsTitle }}</div><div style="color: #555555; font-size: 15px">{{ rangeLabel }}</div></div>
+<div style="display: flex; gap: 8px; flex-shrink: 0"><button type="button" aria-label="Vorige maand" disabled="{{ atStart }}" onClick="{{ prev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">←</button><button type="button" aria-label="Volgende maand" onClick="{{ next }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #d9d9d9; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">→</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 40px; border-top: 1px solid #ececec; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 500; text-align: center; height: 44px; display: flex; align-items: center; justify-content: center; text-transform: capitalize">{{ monthLabel }}</div>
+<div aria-hidden="true" class="lb" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; color: #767676; font-size: 10px; padding-bottom: 6px"><span>{{ t.k78 }}</span><span>{{ t.k79 }}</span><span>{{ t.k80 }}</span><span>{{ t.k81 }}</span><span>{{ t.k82 }}</span><span>{{ t.k83 }}</span><span>{{ t.k84 }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35"><button type="button" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="height: 44px; padding: 0; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{ d.band }}; display: flex; align-items: center; justify-content: center"><span style="width: 42px; height: 42px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: {{ d.fg }}; border: 1px solid {{ d.bd }}; text-decoration: {{ d.deco }}">{{ d.label }}</span></button></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid #ececec; padding-top: 8px">
+<span style="color: #555555; font-size: 13px">{{ t.ms }}</span>
+<button type="button" onClick="{{ clearDates }}" style="height: 44px; padding: 0; background: none; border: 0; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ t.cl }}</button>
+</div>
+</div>
+<form onSubmit="{{ book }}" style="display: flex; flex-direction: column; gap: 20px; align-self: start; background: #ffffff; color: #0a0a0a; padding: 22px 18px; border-radius: 16px; box-shadow: 0 6px 28px rgba(0,0,0,0.28)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 34px; line-height: 1; letter-spacing: -0.02em">{{ rate }}</span><span style="color: #555555; font-size: 15px">{{ t.pn2 }}</span></span><span class="lb" style="font-size: 10px; color: #555555">{{ nightsShort }}</span></div>
+<div style="border: 1px solid #b0b0b0; border-radius: 12px; overflow: hidden">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k58 }}</span><span style="font-size: 15px; color: {{ inFg }}">{{ inLabel }}</span></div>
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k59 }}</span><span style="font-size: 15px; color: {{ outFg }}">{{ outLabel }}</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; border-top: 1px solid #b0b0b0"><span style="display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k60 }}</span><span style="font-size: 15px">{{ guestsLabel }}</span></span><span style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Minder gasten" onClick="{{ less }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">−</button><button type="button" aria-label="Meer gasten" onClick="{{ more }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #b5b5b5; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 18px; cursor: pointer">+</button></span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #b0b0b0">
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #b0b0b0"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k62 }}</span><input type="text" name="naam" autocomplete="name" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+<label style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span class="lb" style="font-size: 10px; color: #0a0a0a">{{ t.k63 }}</span><input type="email" name="email" autocomplete="email" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: #0a0a0a; padding: 0; height: 24px"></label>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="lb" type="submit" style="height: 56px; border-radius: 999px; background: #0a0a0a; color: #ffffff; border: 0; cursor: pointer; font-family: inherit; font-size: 12px">{{ t.rs }}</button>
+<div style="text-align: center; color: #555555; font-size: 14px; min-height: 21px"><sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}"><span>{{ t.k65 }}</span></sc-if><sc-if value="{{ showNoPay }}" hint-placeholder-val="{{ false }}"><span>{{ t.np }}</span></sc-if><sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><span style="color: #0a0a0a; font-weight: 500">{{ t.k66 }}</span></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #e2e2e2; padding-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ rate }} × {{ nights }} {{ t.nn }}</span><span>{{ sub }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><span style="text-decoration: underline; text-underline-offset: 3px">{{ t.cf }}</span><span>€ [..]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #e2e2e2; padding-top: 16px; font-size: 19px; font-weight: 500"><span>{{ t.tot }}</span><span>{{ total }}</span></div>
+<div style="color: #555555; font-size: 13px">{{ t.cp }}</div>
+</div>
+</form>
+</div></sc-if>
+</section>
+
+<section style="position: relative; height: 680px; overflow: hidden; border-top: 1px solid #e2e2e2">
+<img class="p" src="assets/d3ddf5810437.jpg" alt="Ornament" style="position: absolute; left: 0; top: 70px; width: 150px; height: 210px; object-fit: cover; display: block">
+<img class="p" src="assets/1f12cd623277.jpg" alt="Open haard" style="position: absolute; right: 0; top: 20px; width: 120px; height: 150px; object-fit: cover; display: block">
+<img class="p" src="assets/bf0d691300b0.jpg" alt="Uitzicht" style="position: absolute; right: 24px; top: 470px; width: 130px; height: 170px; object-fit: cover; display: block">
+<img class="p" src="assets/853b59082410.jpg" alt="Dakterras" style="position: absolute; left: 24px; top: 506px; width: 110px; height: 140px; object-fit: cover; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; font-size: 44px; font-weight: 600; line-height: 1; pointer-events: none"><span style="position: absolute; left: 14px; top: 44px">G</span><span style="position: absolute; left: 176px; top: 64px">O</span><span style="position: absolute; left: 250px; top: 148px">U</span><span style="position: absolute; left: 128px; top: 252px">D</span><span style="position: absolute; left: 18px; top: 262px">M</span><span style="position: absolute; left: 332px; top: 444px">B</span><span style="position: absolute; left: 40px; top: 452px">S</span><span style="position: absolute; left: 168px; top: 474px">L</span><span style="position: absolute; left: 216px; top: 606px">O</span><span style="position: absolute; left: 112px; top: 622px">E</span></div>
+<div style="position: absolute; left: 24px; right: 24px; top: 318px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase">{{ t.k73 }}</h2>
+<form style="display: flex; align-items: center; width: 100%; box-sizing: border-box; height: 56px; padding: 0 6px 0 22px; border: 1px solid #cfcfcf; border-radius: 999px; background: #ffffff">
+<input type="email" name="email" aria-label="E-mailadres" placeholder="E-MAIL…" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 13px; letter-spacing: 0.08em; color: #0a0a0a">
+<button class="lb" type="button" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #0a0a0a; color: #ffffff; border: 0; font-family: inherit; font-size: 10px">{{ t.k74 }}</button>
+</form>
+</div>
+</section>
+
+<footer style="background: #0a0a0a; color: #ffffff; padding: 20px 24px 32px; display: flex; flex-direction: column; gap: 36px">
+<div aria-label="Goudsbloem 15" role="img" style="padding: 12px 0"><span style="display: inline-flex; align-items: center; gap: 0.9em; font-size: 15px; white-space: nowrap; line-height: 1"><span style="font-weight: 600; letter-spacing: 0.38em; margin-right: -0.38em">GOUDSBLOEM</span><span aria-hidden="true" style="width: 1px; height: 1.9em; background: currentColor; opacity: 0.6"></span><span style="font-weight: 300; letter-spacing: 0.12em">15</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #333333; padding-top: 24px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px"><div class="lb" style="color: #9a9a9a; font-size: 10px; grid-column: 1">{{ t.k76 }}</div><div style="grid-column: 1">Eerste Goudsbloemdwarsstraat 15-AH<br>1015 JV Amsterdam</div><div style="grid-column: 2; grid-row: 1 / span 2; align-self: end; display: flex; gap: 10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Eerste+Goudsbloemdwarsstraat+15-AH+1015+JV+Amsterdam" target="_blank" rel="noopener" aria-label="Google Maps" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #555555; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg></a><a href="https://maps.apple.com/?q=Eerste+Goudsbloemdwarsstraat+15-AH+1015+JV+Amsterdam" target="_blank" rel="noopener" aria-label="Apple Maps" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #555555; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg></a></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="lb" style="color: #9a9a9a; font-size: 10px">{{ t.k1 }}</div><div>[Naam]<br>[e-mail]<br>[telefoon]</div></div>
+</div>
+<div style="display: flex; gap: 12px"><button class="lb" type="button" aria-label="Nederlands" onClick="{{ pk.nl }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid {{ lbd.nl }}; color: {{ lf.nl }}; cursor: pointer; font-family: inherit"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#ffffff"></rect><rect width="20" height="4.67" fill="#AE1C28"></rect><rect y="9.33" width="20" height="4.67" fill="#21468B"></rect></svg>NL</button><button class="lb" type="button" aria-label="English" onClick="{{ pk.en }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid {{ lbd.en }}; color: {{ lf.en }}; cursor: pointer; font-family: inherit"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"></rect><path d="M0 0L20 14M20 0L0 14" stroke="#ffffff" stroke-width="3"></path><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1"></path><path d="M10 0V14M0 7H20" stroke="#ffffff" stroke-width="4.6"></path><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.8"></path></svg>EN</button><button class="lb" type="button" aria-label="Español" onClick="{{ pk.es }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid {{ lbd.es }}; color: {{ lf.es }}; cursor: pointer; font-family: inherit"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#AA151B"></rect><rect y="3.5" width="20" height="7" fill="#F1BF00"></rect></svg>ES</button><button class="lb" type="button" aria-label="Deutsch" onClick="{{ pk.de }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px; background: none; border: 0; border-bottom: 1px solid {{ lbd.de }}; color: {{ lf.de }}; cursor: pointer; font-family: inherit"><svg class="fl" aria-hidden="true" viewBox="0 0 20 14"><rect width="20" height="14" fill="#DD0000"></rect><rect width="20" height="4.67" fill="#000000"></rect><rect y="9.33" width="20" height="4.67" fill="#FFCE00"></rect></svg>DE</button></div>
+<div class="lb" style="color: #8c8c8c; font-size: 10px">© 2026 Goudsbloem 15</div>
+</footer>
+
+</div>
+</template>
+<script src="vendor/leaflet.js"></script>
+<script>
+window.GB = { components: {} };
+class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); if (this.__render) this.__render(); } forceUpdate() { if (this.__render) this.__render(); } }
+GB.components.d = (function () {
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const t = new Date();
+    this.state = { bookOpen: false, langOpen: false, menuOpen: false, sent: false, joined: false, booked: false, tab: 'book', lang: 'nl', spot: 0, y: t.getFullYear(), m: t.getMonth(), ci: null, co: null, guests: 2 };
+  }
+  pickDay(ts) {
+    const s = this.state;
+    if (!s.ci || s.co || ts <= s.ci) this.setState({ ci: ts, co: null, booked: false });
+    else this.setState({ co: ts, booked: false });
+  }
+  shift(d) {
+    const n = new Date(this.state.y, this.state.m + d, 1);
+    this.setState({ y: n.getFullYear(), m: n.getMonth() });
+  }
+  renderVals() {
+    const s = this.state;
+    const LI = ['nl', 'en', 'es', 'de'].indexOf(s.lang);
+    const D = {"pn2": ["per nacht", "per night", "por noche", "pro Nacht"], "ad": ["Datum toevoegen", "Add date", "Añadir fecha", "Datum hinzufügen"], "mh": ["Klik op een hotspot op de kaart of in de lijst", "Click a hotspot on the map or in the list", "Haz clic en un punto del mapa o de la lista", "Klicken Sie auf einen Ort auf der Karte oder in der Liste"], "ra": ["Toon alles", "Show all", "Ver todo", "Alles zeigen"], "est": ["± = schatting hemelsbreed", "± = straight-line estimate", "± = estimación en línea recta", "± = Schätzung Luftlinie"], "pn": ["nacht", "night", "noche", "Nacht"], "rs": ["Reserveren", "Reserve", "Reservar", "Reservieren"], "np": ["Je betaalt nog niets", "You won’t be charged yet", "Aún no se te cobrará nada", "Sie zahlen noch nichts"], "cf": ["Schoonmaakkosten", "Cleaning fee", "Gastos de limpieza", "Reinigungsgebühr"], "cl": ["Wis datums", "Clear dates", "Borrar fechas", "Daten löschen"], "sd": ["Kies je datums", "Select your dates", "Elige tus fechas", "Daten auswählen"], "g1": ["gast", "guest", "huésped", "Gast"], "gn": ["gasten", "guests", "huéspedes", "Gäste"], "ms": ["Minimaal [..] nachten · doorgestreepte dagen zijn niet beschikbaar", "Minimum [..] nights · crossed-out days are unavailable", "Mínimo [..] noches · los días tachados no están disponibles", "Mindestens [..] Nächte · durchgestrichene Tage sind nicht verfügbar"], "cp": ["[Annuleringsvoorwaarden in te vullen]", "[Cancellation policy to be completed]", "[Política de cancelación por completar]", "[Stornobedingungen auszufüllen]"], "bk": ["fietsen", "by bike", "en bici", "mit dem Rad"], "wk": ["lopen", "walk", "a pie", "zu Fuß"], "x2": ["SCHEMATISCH · NIET OP SCHAAL", "SCHEMATIC · NOT TO SCALE", "ESQUEMÁTICO · NO A ESCALA", "SCHEMATISCH · NICHT MASSSTABSGETREU"], "x1": ["Omgeving · niet op schaal", "Surroundings · not to scale", "Entorno · no a escala", "Umgebung · nicht maßstabsgetreu"], "sat": ["markt elke zaterdag", "market every Saturday", "mercado cada sábado", "Markt jeden Samstag"], "x0": ["Bekijk de locatie →", "View the location →", "Ver la ubicación →", "Lage ansehen →"], "sat": ["elke zaterdag", "every Saturday", "cada sábado", "jeden Samstag"], "lg": ["Taal", "Language", "Idioma", "Sprache"], "k0": ["Menu", "Menu", "Menú", "Menü"], "k1": ["Contact", "Contact", "Contacto", "Kontakt"], "k2": ["Eerste Goudsbloemdwarsstraat 15-AH", "Eerste Goudsbloemdwarsstraat 15-AH", "Eerste Goudsbloemdwarsstraat 15-AH", "Eerste Goudsbloemdwarsstraat 15-AH"], "k4": ["Logeren in het hart", "Stay in the heart", "Alójese en el corazón", "Zu Gast im Herzen"], "k5": ["van de Jordaan", "of the Jordaan", "del Jordaan", "des Jordaan"], "k7": ["Boek uw verblijf", "Book your stay", "Reserve su estancia", "Aufenthalt buchen"], "k8": ["Bezichtiging aanvragen", "Request a viewing", "Solicitar una visita", "Besichtigung anfragen"], "k9": ["Bekijk de woning", "View the home", "Ver la vivienda", "Wohnung ansehen"], "k10": ["Unieke woning", "Unique home", "Vivienda única", "Einzigartige Wohnung"], "k11": ["Sluiten", "Close", "Cerrar", "Schließen"], "k12": ["De woning", "The home", "La vivienda", "Die Wohnung"], "k13": ["Galerij", "Gallery", "Galería", "Galerie"], "k14": ["Kenmerken", "Features", "Características", "Ausstattung"], "k16": ["Locatie", "Location", "Ubicación", "Lage"], "k17": ["De buurt", "The neighbourhood", "El barrio", "Die Umgebung"], "k18": ["Huurvoorwaarden", "Rental terms", "Condiciones de alquiler", "Mietbedingungen"], "k19": ["Boeken", "Book", "Reservar", "Buchen"], "k20": ["Bezichtigen", "Viewing", "Visita", "Besichtigung"], "k21": ["Boeking maken →", "Make a booking →", "Hacer una reserva →", "Jetzt buchen →"], "k22": ["Een benedenwoning aan de Eerste Goudsbloemdwarsstraat, midden in de Jordaan.", "A ground-floor home on the Eerste Goudsbloemdwarsstraat, in the middle of the Jordaan.", "Un bajo en la Eerste Goudsbloemdwarsstraat, en pleno Jordaan.", "Eine Erdgeschosswohnung an der Eerste Goudsbloemdwarsstraat, mitten im Jordaan."], "k23": ["Woonoppervlak", "Living area", "Superficie", "Wohnfläche"], "k24": ["Slaap- / badkamers", "Bedrooms / bathrooms", "Dormitorios / baños", "Schlaf- / Badezimmer"], "k25": ["Huurprijs", "Rent", "Alquiler", "Miete"], "k26": ["€ [..] p/m", "€ [..] p/m", "€ [..] al mes", "€ [..] mtl."], "k27": ["Beschikbaar per", "Available from", "Disponible desde", "Verfügbar ab"], "k28": ["Direct", "Immediately", "Inmediata", "Sofort"], "k29": ["Foto · Video · 360°", "Photo · Video · 360°", "Foto · Vídeo · 360°", "Foto · Video · 360°"], "k30": ["Video – placeholder", "Video – placeholder", "Vídeo – provisional", "Video – Platzhalter"], "k31": ["360°-tour – placeholder", "360° tour – placeholder", "Tour 360° – provisional", "360°-Tour – Platzhalter"], "k34": ["Logeren", "Stay", "Estancia", "Zu Gast"], "k35": ["Wakker worden in de Jordaan: grachten, hofjes en bruine cafés om de hoek. Hier logeert u niet als toerist, maar als buurtbewoner.", "Wake up in the Jordaan, with canals, hidden courtyards and brown cafés around the corner. Here you stay not as a tourist, but as a local.", "Despierte en el Jordaan, con canales, patios escondidos y cafés tradicionales a la vuelta de la esquina. Aquí no se aloja como turista, sino como vecino.", "Aufwachen im Jordaan: Grachten, Innenhöfe und braune Cafés gleich um die Ecke. Hier sind Sie nicht Tourist, sondern Nachbar."], "k36": ["Keuken", "Kitchen", "Cocina", "Küche"], "k37": ["Alles voor een rustige ochtend of een avond zelf koken.", "Everything for a slow morning or an evening of cooking in.", "Todo para una mañana tranquila o una noche cocinando en casa.", "Alles für einen ruhigen Morgen oder einen Abend am eigenen Herd."], "q1": ["Oven", "Oven", "Horno", "Backofen"], "q2": ["Quooker-kraan", "Quooker tap", "Grifo Quooker", "Quooker-Armatur"], "q3": ["Gratis koffie en thee", "Complimentary coffee and tea", "Café y té gratuitos", "Kaffee und Tee gratis"], "k38": ["Slapen", "Sleep", "Dormir", "Schlafen"], "k39": ["Heerlijk rustig slapen in een modern en comfortabel bed. Na een dag in de stad komt u hier helemaal tot rust, en wordt u uitgerust wakker voor een nieuwe ochtend in de Jordaan.", "Sleep wonderfully peacefully in a modern, comfortable bed. After a day in the city you can fully unwind here, and wake up rested for another morning in the Jordaan.", "Duerma plácidamente en una cama moderna y confortable. Tras un día en la ciudad, aquí podrá desconectar por completo y despertarse descansado para otra mañana en el Jordaan.", "Herrlich ruhig schlafen in einem modernen, bequemen Bett. Nach einem Tag in der Stadt kommen Sie hier ganz zur Ruhe und wachen erholt auf für einen neuen Morgen im Jordaan."], "k40": ["Buitenruimte", "Outdoor space", "Espacio exterior", "Außenbereich"], "k41": ["BBQ, buitenbar, zitruimte, verlichting en stroom.", "BBQ, outdoor bar, seating, lighting and power.", "Barbacoa, barra exterior, zona de asientos, iluminación y electricidad.", "Grill, Außenbar, Sitzbereich, Beleuchtung und Strom."], "k41a": ["Buiten koken, borrelen en lang blijven zitten, ook na donker.", "Cook, drink and linger outdoors, even after dark.", "Cocine, tome algo y quédese al aire libre, también de noche.", "Draußen kochen, anstoßen und lange sitzen bleiben, auch nach Einbruch der Dunkelheit."], "o1": ["BBQ", "BBQ", "Barbacoa", "Grill"], "o2": ["Buitenbar", "Outdoor bar", "Barra exterior", "Außenbar"], "o3": ["Zitruimte", "Seating", "Zona de asientos", "Sitzbereich"], "o4": ["Verlichting", "Lighting", "Iluminación", "Beleuchtung"], "o5": ["Stroom", "Power", "Electricidad", "Strom"], "k42": ["Kaart Jordaan", "Map of the Jordaan", "Mapa del Jordaan", "Karte Jordaan"], "k43": ["Grachten, markten en cafés op loopafstand.", "Canals, markets and cafés within walking distance.", "Canales, mercados y cafés a un paso.", "Grachten, Märkte und Cafés in Gehweite."], "k44": ["[..] min lopen", "[..] min walk", "[..] min a pie", "[..] Min. zu Fuß"], "k45": ["Boeken →", "Book →", "Reservar →", "Buchen →"], "k46": ["€ [..] per maand, [gemeubileerd / gestoffeerd]", "€ [..] per month, [furnished / semi-furnished]", "€ [..] al mes, [amueblado / semiamueblado]", "€ [..] pro Monat, [möbliert / teilmöbliert]"], "k48": ["Borg", "Deposit", "Fianza", "Kaution"], "k49": ["[..] maanden huur", "[..] months' rent", "[..] meses de alquiler", "[..] Monatsmieten"], "k50": ["Minimale huurperiode", "Minimum rental period", "Periodo mínimo de alquiler", "Mindestmietdauer"], "k51": ["[..] maanden", "[..] months", "[..] meses", "[..] Monate"], "k52": ["Inbegrepen", "Included", "Incluido", "Inklusive"], "k53": ["[in te vullen]", "[to be completed]", "[por completar]", "[auszufüllen]"], "k54": ["Niet inbegrepen", "Not included", "No incluido", "Nicht inklusive"], "k55": ["Boek uw verblijf.", "Book your stay.", "Reserve su estancia.", "Buchen Sie Ihren Aufenthalt."], "k56": ["Kom kijken.", "Come and see.", "Venga a verla.", "Kommen Sie vorbei."], "k57": ["Beschikbaarheid is een voorbeeld · [koppelen aan agenda]", "Availability is an example · [connect to calendar]", "Disponibilidad de ejemplo · [conectar con calendario]", "Verfügbarkeit ist ein Beispiel · [mit Kalender verbinden]"], "k58": ["Aankomst", "Arrival", "Llegada", "Anreise"], "k59": ["Vertrek", "Departure", "Salida", "Abreise"], "k60": ["Gasten", "Guests", "Huéspedes", "Gäste"], "k61": ["Prijs", "Price", "Precio", "Preis"], "k62": ["Naam", "Name", "Nombre", "Name"], "k63": ["E-mail", "Email", "Correo electrónico", "E-Mail"], "k64": ["Boeking aanvragen", "Request booking", "Solicitar reserva", "Buchung anfragen"], "k65": ["Kies aankomst en vertrek", "Choose arrival and departure", "Elija llegada y salida", "An- und Abreise wählen"], "k66": ["Dank. Uw aanvraag is ontvangen.", "Thank you. Your request has been received.", "Gracias. Hemos recibido su solicitud.", "Danke. Ihre Anfrage ist eingegangen."], "k67": ["Laat uw gegevens achter. [Naam] neemt contact met u op om een bezichtiging in te plannen.", "Leave your details. [Name] will contact you to arrange a viewing.", "Deje sus datos. [Nombre] se pondrá en contacto con usted para concertar una visita.", "Hinterlassen Sie Ihre Daten. [Name] meldet sich bei Ihnen, um eine Besichtigung zu vereinbaren."], "k69": ["Telefoon", "Phone", "Teléfono", "Telefon"], "k70": ["Gewenste datum", "Preferred date", "Fecha deseada", "Wunschtermin"], "k71": ["Bericht", "Message", "Mensaje", "Nachricht"], "k72": ["Dank. Wij nemen contact op.", "Thank you. We will be in touch.", "Gracias. Nos pondremos en contacto.", "Danke. Wir melden uns."], "k73": ["Blijf op de hoogte", "Stay informed", "Manténgase informado", "Bleiben Sie informiert"], "k74": ["Meld aan", "Sign up", "Suscribirse", "Anmelden"], "k75": ["Dank. U ontvangt bericht per e-mail.", "Thank you. You will hear from us by email.", "Gracias. Recibirá noticias por correo.", "Danke. Sie hören per E-Mail von uns."], "k76": ["Adres", "Address", "Dirección", "Adresse"], "k77": ["Naar boven ↑", "Back to top ↑", "Volver arriba ↑", "Nach oben ↑"], "k78": ["Ma", "Mo", "Lu", "Mo"], "k79": ["Di", "Tu", "Ma", "Di"], "k80": ["Wo", "We", "Mi", "Mi"], "k81": ["Do", "Th", "Ju", "Do"], "k82": ["Vr", "Fr", "Vi", "Fr"], "k83": ["Za", "Sa", "Sá", "Sa"], "k84": ["Zo", "Su", "Do", "So"], "tot": ["Totaal", "Total", "Total", "Gesamt"], "nn": ["nachten", "nights", "noches", "Nächte"]};
+    const t = {}; for (const k in D) t[k] = D[k][LI];
+    const MN = [['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']][LI];
+    const PICK = ['Kies datum', 'Choose date', 'Elija fecha', 'Datum wählen'][LI];
+    const langs = [['nl', 'Nederlands'], ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch']].map((l) => ({ code: l[0].toUpperCase(), name: l[1], fg: l[0] === s.lang ? '#ffffff' : '#9a9a9a', bd: l[0] === s.lang ? '#ffffff' : 'transparent', pick: () => this.setState({ lang: l[0] }) }));
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const now = today.getTime();
+    const mkDays = (y, m) => {
+      const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+      const count = new Date(y, m + 1, 0).getDate();
+      const out = [];
+      for (let i = 0; i < lead; i++) out.push({ label: '', off: true, bg: 'transparent', fg: 'transparent', bd: 'transparent', band: 'transparent', deco: 'none', pick: () => {} });
+      for (let d = 1; d <= count; d++) {
+        const ts = new Date(y, m, d).getTime();
+        const off = ts < now;
+        const end = ts === s.ci || ts === s.co;
+        const mid = s.ci && s.co && ts > s.ci && ts < s.co;
+        const band = mid ? '#efefef' : (s.co && ts === s.ci) ? 'linear-gradient(90deg, transparent 50%, #efefef 50%)' : (s.co && ts === s.co) ? 'linear-gradient(90deg, #efefef 50%, transparent 50%)' : 'transparent';
+        out.push({ label: String(d), off: off, band: band, bg: end ? '#0a0a0a' : 'transparent', fg: end ? '#ffffff' : off ? '#b3b3b3' : '#0a0a0a', bd: end ? '#0a0a0a' : ts === now ? '#0a0a0a' : 'transparent', deco: off ? 'line-through' : 'none', pick: () => this.pickDay(ts) });
+      }
+      return out;
+    };
+    const days = mkDays(s.y, s.m);
+    const m2 = new Date(s.y, s.m + 1, 1);
+    const days2 = mkDays(m2.getFullYear(), m2.getMonth());
+    const fmt = (ts) => { if (!ts) return t.ad; const d = new Date(ts); return d.getDate() + ' ' + MN[d.getMonth()] + ' ' + d.getFullYear(); };
+    const nights = s.ci && s.co ? Math.round((s.co - s.ci) / 864e5) : 0;
+    const isBook = s.tab === 'book';
+    const RATE = 0;
+    const rate = RATE ? '€ ' + RATE : '€ [..]';
+    const total = RATE && nights ? '€ ' + (RATE * nights) : '€ [..]';
+    const sub = RATE && nights ? '€ ' + (RATE * nights) : '€ [..]';
+    const SPOTS = [[1, "Noordermarkt", 45.38, 27.49, "2 min", "1 min"], [2, "Lindengracht", 40.65, 25.53, "2 min", "1 min"], [3, "Brouwersgracht", 47.28, 21.95, "5 min", "1 min"], [4, "Haarlemmerdijk", 43.49, 13.46, "± 6 min", "± 2 min"], [5, "Westerpark · Westergas", 29.87, 5.63, "18 min", "5 min"], [6, "Westerstraat", 38.99, 30.76, "± 6 min", "± 2 min"], [7, "Anne Frank Huis · Westerkerk", 42.19, 42.82, "10 min", "4 min"], [8, "De 9 Straatjes", 43.25, 59.13, "± 20 min", "± 6 min"], [9, "Dam · Koninklijk Paleis", 51.18, 49.03, "± 16 min", "± 5 min"], [10, "Centraal Station", 61.6, 29.45, "17 min", "5 min"], [11, "Nieuwmarkt", 61.6, 50.97, "± 22 min", "± 7 min"], [12, "Bloemenmarkt", 50.71, 69.9, "± 27 min", "± 9 min"], [13, "Rembrandtplein", 56.87, 72.18, "± 30 min", "± 10 min"], [14, "Leidseplein", 40.88, 78.37, "± 31 min", "± 10 min"], [15, "Rijksmuseum", 43.73, 91.74, "± 38 min", "± 12 min"], [16, "Van Gogh Museum", 38.87, 96.96, "41 min", "11 min"], [17, "Vondelpark", 30.46, 93.05, "± 41 min", "± 13 min"], [18, "Foodhallen", 23.71, 68.27, "± 32 min", "± 10 min"], [19, "A’DAM Toren · EYE", 63.86, 12.81, "± 20 min", "± 6 min"], [20, "NEMO", 75.82, 45.76, "± 32 min", "± 10 min"], [21, "Artis", 80.79, 72.18, "± 44 min", "± 14 min"], [22, "H’ART Museum", 64.33, 74.46, "± 34 min", "± 11 min"], [23, "Waterlooplein", 63.38, 65.0, "± 29 min", "± 10 min"]];
+    const spots = SPOTS.map((p) => { const on = p[0] === s.spot; return { n: p[0], name: p[1], x: p[2] + '%', y: p[3] + '%', walk: p[4], bike: p[5], bg: on ? '#ffffff' : '#0a0a0a', fg: on ? '#0a0a0a' : '#ffffff', bd: on ? '#0a0a0a' : '#ffffff', z: on ? 3 : 1, fw: on ? 600 : 400, pick: () => this.setState({ spot: on ? 0 : p[0] }) }; });
+    const act = spots.filter((p) => p.n === s.spot)[0] || { n: '', name: '', walk: '', bike: '', x: '50%', y: '50%' };
+    const atStart = s.y === today.getFullYear() && s.m === today.getMonth();
+    return {
+      menuOpen: s.menuOpen, sent: s.sent, joined: s.joined, booked: s.booked,
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      send: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      join: (e) => { e.preventDefault(); this.setState({ joined: true }); },
+      book: (e) => { e.preventDefault(); if (nights > 0) this.setState({ booked: true }); },
+      isBook: isBook, isView: !isBook,
+      bookOpen: s.bookOpen,
+      openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ bookOpen: true, menuOpen: false, langOpen: false, tab: 'book' }); },
+      closeBook: () => this.setState({ bookOpen: false }),
+      showBook: () => this.setState({ tab: 'book', menuOpen: false }),
+      showView: () => this.setState({ tab: 'view', menuOpen: false }),
+      bookBg: isBook ? '#ffffff' : '#2e2e2e', bookFg: isBook ? '#0a0a0a' : '#ffffff',
+      viewBg: isBook ? '#2e2e2e' : '#ffffff', viewFg: isBook ? '#ffffff' : '#0a0a0a',
+      monthLabel: MN[s.m] + ' ' + s.y, days: days, atStart: atStart,
+      monthLabel2: MN[m2.getMonth()] + ' ' + m2.getFullYear(), days2: days2, sub: sub,
+      clearDates: () => this.setState({ ci: null, co: null, booked: false }),
+      nightsTitle: nights ? nights + ' ' + t.nn : t.sd,
+      rangeLabel: s.ci ? fmt(s.ci) + ' – ' + (s.co ? fmt(s.co) : '…') : t.k65,
+      guestsLabel: s.guests + ' ' + (s.guests === 1 ? t.g1 : t.gn),
+      inFg: s.ci ? '#0a0a0a' : '#767676', outFg: s.co ? '#0a0a0a' : '#767676', nightsShort: nights ? nights + ' ' + t.nn : '',
+      showHint: nights === 0 && !s.booked, showNoPay: nights > 0 && !s.booked,
+      prev: () => { if (!atStart) this.shift(-1); }, next: () => this.shift(1),
+      inLabel: fmt(s.ci), outLabel: fmt(s.co), nights: nights, noNights: nights === 0,
+      spots: spots, act: act, hasSpot: s.spot > 0, noSpot: s.spot === 0, mz: s.spot > 0 ? 1.6 : 1, mo: act.x + ' ' + act.y, resetMap: () => this.setState({ spot: 0 }),
+      guests: s.guests, t: t, langs: langs, rate: rate, total: total,
+      langOpen: s.langOpen, toggleLang: () => this.setState({ langOpen: !s.langOpen }), langCode: s.lang.toUpperCase(),
+      isNl: s.lang === 'nl', isEn: s.lang === 'en', isEs: s.lang === 'es', isDe: s.lang === 'de',
+      lf: { nl: s.lang === 'nl' ? '#ffffff' : '#b0b0b0', en: s.lang === 'en' ? '#ffffff' : '#b0b0b0', es: s.lang === 'es' ? '#ffffff' : '#b0b0b0', de: s.lang === 'de' ? '#ffffff' : '#b0b0b0' },
+      pk: { nl: () => this.setState({ lang: 'nl', langOpen: false }), en: () => this.setState({ lang: 'en', langOpen: false }), es: () => this.setState({ lang: 'es', langOpen: false }), de: () => this.setState({ lang: 'de', langOpen: false }) },
+      less: () => this.setState({ guests: Math.max(1, s.guests - 1) }),
+      more: () => this.setState({ guests: Math.min(8, s.guests + 1) }),
+      lbd: { nl: s.lang === 'nl' ? '#ffffff' : 'transparent', en: s.lang === 'en' ? '#ffffff' : 'transparent', es: s.lang === 'es' ? '#ffffff' : 'transparent', de: s.lang === 'de' ? '#ffffff' : 'transparent' }
+    };
+  }
+}
+
+return Component; })();
+GB.components.m = (function () {
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const t = new Date();
+    this.state = { bookOpen: false, menuOpen: false, sent: false, joined: false, booked: false, tab: 'book', lang: 'nl', spot: 0, y: t.getFullYear(), m: t.getMonth(), ci: null, co: null, guests: 2 };
+  }
+  pickDay(ts) {
+    const s = this.state;
+    if (!s.ci || s.co || ts <= s.ci) this.setState({ ci: ts, co: null, booked: false });
+    else this.setState({ co: ts, booked: false });
+  }
+  shift(d) {
+    const n = new Date(this.state.y, this.state.m + d, 1);
+    this.setState({ y: n.getFullYear(), m: n.getMonth() });
+  }
+  renderVals() {
+    const s = this.state;
+    const LI = ['nl', 'en', 'es', 'de'].indexOf(s.lang);
+    const D = {"pn2": ["per nacht", "per night", "por noche", "pro Nacht"], "ad": ["Datum toevoegen", "Add date", "Añadir fecha", "Datum hinzufügen"], "mh": ["Klik op een hotspot op de kaart of in de lijst", "Click a hotspot on the map or in the list", "Haz clic en un punto del mapa o de la lista", "Klicken Sie auf einen Ort auf der Karte oder in der Liste"], "ra": ["Toon alles", "Show all", "Ver todo", "Alles zeigen"], "est": ["± = schatting hemelsbreed", "± = straight-line estimate", "± = estimación en línea recta", "± = Schätzung Luftlinie"], "pn": ["nacht", "night", "noche", "Nacht"], "rs": ["Reserveren", "Reserve", "Reservar", "Reservieren"], "np": ["Je betaalt nog niets", "You won’t be charged yet", "Aún no se te cobrará nada", "Sie zahlen noch nichts"], "cf": ["Schoonmaakkosten", "Cleaning fee", "Gastos de limpieza", "Reinigungsgebühr"], "cl": ["Wis datums", "Clear dates", "Borrar fechas", "Daten löschen"], "sd": ["Kies je datums", "Select your dates", "Elige tus fechas", "Daten auswählen"], "g1": ["gast", "guest", "huésped", "Gast"], "gn": ["gasten", "guests", "huéspedes", "Gäste"], "ms": ["Minimaal [..] nachten · doorgestreepte dagen zijn niet beschikbaar", "Minimum [..] nights · crossed-out days are unavailable", "Mínimo [..] noches · los días tachados no están disponibles", "Mindestens [..] Nächte · durchgestrichene Tage sind nicht verfügbar"], "cp": ["[Annuleringsvoorwaarden in te vullen]", "[Cancellation policy to be completed]", "[Política de cancelación por completar]", "[Stornobedingungen auszufüllen]"], "wk": ["lopen", "walk", "a pie", "zu Fuß"], "bk": ["fiets", "bike", "bici", "Rad"], "sat": ["markt elke zaterdag", "market every Saturday", "mercado cada sábado", "Markt jeden Samstag"], "x3": ["Niet op schaal", "Not to scale", "No a escala", "Nicht maßstabsgetreu"], "x2": ["SCHEMATISCH · NIET OP SCHAAL", "SCHEMATIC · NOT TO SCALE", "ESQUEMÁTICO · NO A ESCALA", "SCHEMATISCH · NICHT MASSSTABSGETREU"], "k0": ["Menu", "Menu", "Menú", "Menü"], "k1": ["Contact", "Contact", "Contacto", "Kontakt"], "k3": ["Jordaan, Amsterdam", "Jordaan, Amsterdam", "Jordaan, Ámsterdam", "Jordaan, Amsterdam"], "k6": ["Logeren in het hart van de Jordaan", "Stay in the heart of the Jordaan", "Alójese en el corazón del Jordaan", "Zu Gast im Herzen des Jordaan"], "k7": ["Boek uw verblijf", "Book your stay", "Reserve su estancia", "Aufenthalt buchen"], "k8": ["Bezichtiging aanvragen", "Request a viewing", "Solicitar una visita", "Besichtigung anfragen"], "k11": ["Sluiten", "Close", "Cerrar", "Schließen"], "k12": ["De woning", "The home", "La vivienda", "Die Wohnung"], "k13": ["Galerij", "Gallery", "Galería", "Galerie"], "k14": ["Kenmerken", "Features", "Características", "Ausstattung"], "k16": ["Locatie", "Location", "Ubicación", "Lage"], "k17": ["De buurt", "The neighbourhood", "El barrio", "Die Umgebung"], "k18": ["Huurvoorwaarden", "Rental terms", "Condiciones de alquiler", "Mietbedingungen"], "k19": ["Boeken", "Book", "Reservar", "Buchen"], "k20": ["Bezichtigen", "Viewing", "Visita", "Besichtigung"], "k21": ["Boeking maken →", "Make a booking →", "Hacer una reserva →", "Jetzt buchen →"], "k22": ["Een benedenwoning aan de Eerste Goudsbloemdwarsstraat, midden in de Jordaan.", "A ground-floor home on the Eerste Goudsbloemdwarsstraat, in the middle of the Jordaan.", "Un bajo en la Eerste Goudsbloemdwarsstraat, en pleno Jordaan.", "Eine Erdgeschosswohnung an der Eerste Goudsbloemdwarsstraat, mitten im Jordaan."], "k23": ["Woonoppervlak", "Living area", "Superficie", "Wohnfläche"], "k24": ["Slaap- / badkamers", "Bedrooms / bathrooms", "Dormitorios / baños", "Schlaf- / Badezimmer"], "k25": ["Huurprijs", "Rent", "Alquiler", "Miete"], "k26": ["€ [..] p/m", "€ [..] p/m", "€ [..] al mes", "€ [..] mtl."], "k27": ["Beschikbaar per", "Available from", "Disponible desde", "Verfügbar ab"], "k28": ["Direct", "Immediately", "Inmediata", "Sofort"], "k29": ["Foto · Video · 360°", "Photo · Video · 360°", "Foto · Vídeo · 360°", "Foto · Video · 360°"], "k32": ["360°-tour", "360° tour", "Tour 360°", "360°-Tour"], "k34": ["Logeren", "Stay", "Estancia", "Zu Gast"], "k35": ["Wakker worden in de Jordaan: grachten, hofjes en bruine cafés om de hoek. Hier logeert u niet als toerist, maar als buurtbewoner.", "Wake up in the Jordaan, with canals, hidden courtyards and brown cafés around the corner. Here you stay not as a tourist, but as a local.", "Despierte en el Jordaan, con canales, patios escondidos y cafés tradicionales a la vuelta de la esquina. Aquí no se aloja como turista, sino como vecino.", "Aufwachen im Jordaan: Grachten, Innenhöfe und braune Cafés gleich um die Ecke. Hier sind Sie nicht Tourist, sondern Nachbar."], "k36": ["Keuken", "Kitchen", "Cocina", "Küche"], "k37": ["Alles voor een rustige ochtend of een avond zelf koken.", "Everything for a slow morning or an evening of cooking in.", "Todo para una mañana tranquila o una noche cocinando en casa.", "Alles für einen ruhigen Morgen oder einen Abend am eigenen Herd."], "q1": ["Oven", "Oven", "Horno", "Backofen"], "q2": ["Quooker-kraan", "Quooker tap", "Grifo Quooker", "Quooker-Armatur"], "q3": ["Gratis koffie en thee", "Complimentary coffee and tea", "Café y té gratuitos", "Kaffee und Tee gratis"], "k38": ["Slapen", "Sleep", "Dormir", "Schlafen"], "k39": ["Heerlijk rustig slapen in een modern en comfortabel bed. Na een dag in de stad komt u hier helemaal tot rust, en wordt u uitgerust wakker voor een nieuwe ochtend in de Jordaan.", "Sleep wonderfully peacefully in a modern, comfortable bed. After a day in the city you can fully unwind here, and wake up rested for another morning in the Jordaan.", "Duerma plácidamente en una cama moderna y confortable. Tras un día en la ciudad, aquí podrá desconectar por completo y despertarse descansado para otra mañana en el Jordaan.", "Herrlich ruhig schlafen in einem modernen, bequemen Bett. Nach einem Tag in der Stadt kommen Sie hier ganz zur Ruhe und wachen erholt auf für einen neuen Morgen im Jordaan."], "k40": ["Buitenruimte", "Outdoor space", "Espacio exterior", "Außenbereich"], "k41": ["BBQ, buitenbar, zitruimte, verlichting en stroom.", "BBQ, outdoor bar, seating, lighting and power.", "Barbacoa, barra exterior, zona de asientos, iluminación y electricidad.", "Grill, Außenbar, Sitzbereich, Beleuchtung und Strom."], "k41a": ["Buiten koken, borrelen en lang blijven zitten, ook na donker.", "Cook, drink and linger outdoors, even after dark.", "Cocine, tome algo y quédese al aire libre, también de noche.", "Draußen kochen, anstoßen und lange sitzen bleiben, auch nach Einbruch der Dunkelheit."], "o1": ["BBQ", "BBQ", "Barbacoa", "Grill"], "o2": ["Buitenbar", "Outdoor bar", "Barra exterior", "Außenbar"], "o3": ["Zitruimte", "Seating", "Zona de asientos", "Sitzbereich"], "o4": ["Verlichting", "Lighting", "Iluminación", "Beleuchtung"], "o5": ["Stroom", "Power", "Electricidad", "Strom"], "k42": ["Kaart Jordaan", "Map of the Jordaan", "Mapa del Jordaan", "Karte Jordaan"], "k43": ["Grachten, markten en cafés op loopafstand.", "Canals, markets and cafés within walking distance.", "Canales, mercados y cafés a un paso.", "Grachten, Märkte und Cafés in Gehweite."], "k47": ["€ [..] p/m, [gemeubileerd / gestoffeerd]", "€ [..] p/m, [furnished / semi-furnished]", "€ [..] al mes, [amueblado / semiamueblado]", "€ [..] mtl., [möbliert / teilmöbliert]"], "k48": ["Borg", "Deposit", "Fianza", "Kaution"], "k49": ["[..] maanden huur", "[..] months' rent", "[..] meses de alquiler", "[..] Monatsmieten"], "k50": ["Minimale huurperiode", "Minimum rental period", "Periodo mínimo de alquiler", "Mindestmietdauer"], "k51": ["[..] maanden", "[..] months", "[..] meses", "[..] Monate"], "k52": ["Inbegrepen", "Included", "Incluido", "Inklusive"], "k53": ["[in te vullen]", "[to be completed]", "[por completar]", "[auszufüllen]"], "k54": ["Niet inbegrepen", "Not included", "No incluido", "Nicht inklusive"], "k55": ["Boek uw verblijf.", "Book your stay.", "Reserve su estancia.", "Buchen Sie Ihren Aufenthalt."], "k56": ["Kom kijken.", "Come and see.", "Venga a verla.", "Kommen Sie vorbei."], "k57": ["Beschikbaarheid is een voorbeeld · [koppelen aan agenda]", "Availability is an example · [connect to calendar]", "Disponibilidad de ejemplo · [conectar con calendario]", "Verfügbarkeit ist ein Beispiel · [mit Kalender verbinden]"], "k58": ["Aankomst", "Arrival", "Llegada", "Anreise"], "k59": ["Vertrek", "Departure", "Salida", "Abreise"], "k60": ["Gasten", "Guests", "Huéspedes", "Gäste"], "k61": ["Prijs", "Price", "Precio", "Preis"], "k62": ["Naam", "Name", "Nombre", "Name"], "k63": ["E-mail", "Email", "Correo electrónico", "E-Mail"], "k64": ["Boeking aanvragen", "Request booking", "Solicitar reserva", "Buchung anfragen"], "k65": ["Kies aankomst en vertrek", "Choose arrival and departure", "Elija llegada y salida", "An- und Abreise wählen"], "k66": ["Dank. Uw aanvraag is ontvangen.", "Thank you. Your request has been received.", "Gracias. Hemos recibido su solicitud.", "Danke. Ihre Anfrage ist eingegangen."], "k68": ["Laat uw gegevens achter. [Naam] neemt contact met u op.", "Leave your details. [Name] will contact you.", "Deje sus datos. [Nombre] se pondrá en contacto con usted.", "Hinterlassen Sie Ihre Daten. [Name] meldet sich bei Ihnen."], "k69": ["Telefoon", "Phone", "Teléfono", "Telefon"], "k70": ["Gewenste datum", "Preferred date", "Fecha deseada", "Wunschtermin"], "k71": ["Bericht", "Message", "Mensaje", "Nachricht"], "k73": ["Blijf op de hoogte", "Stay informed", "Manténgase informado", "Bleiben Sie informiert"], "k74": ["Meld aan", "Sign up", "Suscribirse", "Anmelden"], "k76": ["Adres", "Address", "Dirección", "Adresse"], "k78": ["Ma", "Mo", "Lu", "Mo"], "k79": ["Di", "Tu", "Ma", "Di"], "k80": ["Wo", "We", "Mi", "Mi"], "k81": ["Do", "Th", "Ju", "Do"], "k82": ["Vr", "Fr", "Vi", "Fr"], "k83": ["Za", "Sa", "Sá", "Sa"], "k84": ["Zo", "Su", "Do", "So"], "sat": ["elke zaterdag", "every Saturday", "cada sábado", "jeden Samstag"], "k85": ["Video", "Video", "Vídeo", "Video"], "tot": ["Totaal", "Total", "Total", "Gesamt"], "nn": ["nachten", "nights", "noches", "Nächte"]};
+    const t = {}; for (const k in D) t[k] = D[k][LI];
+    const MN = [['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']][LI];
+    const PICK = ['Kies datum', 'Choose date', 'Elija fecha', 'Datum wählen'][LI];
+    const langs = [['nl', 'Nederlands'], ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch']].map((l) => ({ code: l[0].toUpperCase(), name: l[1], fg: l[0] === s.lang ? '#ffffff' : '#9a9a9a', bd: l[0] === s.lang ? '#ffffff' : 'transparent', pick: () => this.setState({ lang: l[0] }) }));
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const now = today.getTime();
+    const mkDays = (y, m) => {
+      const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+      const count = new Date(y, m + 1, 0).getDate();
+      const out = [];
+      for (let i = 0; i < lead; i++) out.push({ label: '', off: true, bg: 'transparent', fg: 'transparent', bd: 'transparent', band: 'transparent', deco: 'none', pick: () => {} });
+      for (let d = 1; d <= count; d++) {
+        const ts = new Date(y, m, d).getTime();
+        const off = ts < now;
+        const end = ts === s.ci || ts === s.co;
+        const mid = s.ci && s.co && ts > s.ci && ts < s.co;
+        const band = mid ? '#efefef' : (s.co && ts === s.ci) ? 'linear-gradient(90deg, transparent 50%, #efefef 50%)' : (s.co && ts === s.co) ? 'linear-gradient(90deg, #efefef 50%, transparent 50%)' : 'transparent';
+        out.push({ label: String(d), off: off, band: band, bg: end ? '#0a0a0a' : 'transparent', fg: end ? '#ffffff' : off ? '#b3b3b3' : '#0a0a0a', bd: end ? '#0a0a0a' : ts === now ? '#0a0a0a' : 'transparent', deco: off ? 'line-through' : 'none', pick: () => this.pickDay(ts) });
+      }
+      return out;
+    };
+    const days = mkDays(s.y, s.m);
+    const m2 = new Date(s.y, s.m + 1, 1);
+    const days2 = mkDays(m2.getFullYear(), m2.getMonth());
+    const fmt = (ts) => { if (!ts) return t.ad; const d = new Date(ts); return d.getDate() + ' ' + MN[d.getMonth()] + ' ' + d.getFullYear(); };
+    const nights = s.ci && s.co ? Math.round((s.co - s.ci) / 864e5) : 0;
+    const isBook = s.tab === 'book';
+    const RATE = 0;
+    const rate = RATE ? '€ ' + RATE : '€ [..]';
+    const total = RATE && nights ? '€ ' + (RATE * nights) : '€ [..]';
+    const sub = RATE && nights ? '€ ' + (RATE * nights) : '€ [..]';
+    const SPOTS = [[1, "Noordermarkt", 45.02, 28.41, "2 min", "1 min"], [2, "Lindengracht", 34.43, 26.4, "2 min", "1 min"], [3, "Brouwersgracht", 49.25, 22.69, "5 min", "1 min"], [4, "Haarlemmerdijk", 40.77, 13.9, "± 6 min", "± 2 min"], [5, "Westerpark · Westergas", 10.32, 5.81, "18 min", "5 min"], [6, "Westerstraat", 30.7, 31.78, "± 6 min", "± 2 min"], [7, "Anne Frank Huis · Westerkerk", 37.86, 44.26, "10 min", "4 min"], [8, "De 9 Straatjes", 40.25, 61.11, "± 20 min", "± 6 min"], [9, "Dam · Koninklijk Paleis", 58.0, 50.67, "± 16 min", "± 5 min"], [10, "Centraal Station", 81.3, 30.44, "17 min", "5 min"], [11, "Nieuwmarkt", 81.3, 52.69, "± 22 min", "± 7 min"], [12, "Bloemenmarkt", 56.93, 72.24, "± 27 min", "± 9 min"], [13, "Rembrandtplein", 70.7, 74.61, "± 30 min", "± 10 min"], [14, "Leidseplein", 34.95, 81.01, "± 31 min", "± 10 min"], [15, "Rijksmuseum", 41.32, 94.82, "± 38 min", "± 12 min"], [16, "Vondelpark", 11.66, 96.18, "± 41 min", "± 13 min"], [17, "A’DAM Toren · EYE", 86.32, 13.23, "± 20 min", "± 6 min"], [18, "H’ART Museum", 87.39, 76.96, "± 34 min", "± 11 min"], [19, "Waterlooplein", 85.27, 67.19, "± 29 min", "± 10 min"]];
+    const spots = SPOTS.map((p) => { const on = p[0] === s.spot; return { n: p[0], name: p[1], x: p[2] + '%', y: p[3] + '%', walk: p[4], bike: p[5], bg: on ? '#ffffff' : '#0a0a0a', fg: on ? '#0a0a0a' : '#ffffff', bd: on ? '#0a0a0a' : '#ffffff', z: on ? 3 : 1, fw: on ? 600 : 400, pick: () => this.setState({ spot: on ? 0 : p[0] }) }; });
+    const act = spots.filter((p) => p.n === s.spot)[0] || { n: '', name: '', walk: '', bike: '', x: '50%', y: '50%' };
+    const atStart = s.y === today.getFullYear() && s.m === today.getMonth();
+    return {
+      menuOpen: s.menuOpen, sent: s.sent, joined: s.joined, booked: s.booked,
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      send: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      join: (e) => { e.preventDefault(); this.setState({ joined: true }); },
+      book: (e) => { e.preventDefault(); if (nights > 0) this.setState({ booked: true }); },
+      isBook: isBook, isView: !isBook,
+      bookOpen: s.bookOpen,
+      openBook: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ bookOpen: true, menuOpen: false, tab: 'book' }); },
+      closeBook: () => this.setState({ bookOpen: false }),
+      showBook: () => this.setState({ tab: 'book', menuOpen: false }),
+      showView: () => this.setState({ tab: 'view', menuOpen: false }),
+      bookBg: isBook ? '#ffffff' : '#2e2e2e', bookFg: isBook ? '#0a0a0a' : '#ffffff',
+      viewBg: isBook ? '#2e2e2e' : '#ffffff', viewFg: isBook ? '#ffffff' : '#0a0a0a',
+      monthLabel: MN[s.m] + ' ' + s.y, days: days, atStart: atStart,
+      monthLabel2: MN[m2.getMonth()] + ' ' + m2.getFullYear(), days2: days2, sub: sub,
+      clearDates: () => this.setState({ ci: null, co: null, booked: false }),
+      nightsTitle: nights ? nights + ' ' + t.nn : t.sd,
+      rangeLabel: s.ci ? fmt(s.ci) + ' – ' + (s.co ? fmt(s.co) : '…') : t.k65,
+      guestsLabel: s.guests + ' ' + (s.guests === 1 ? t.g1 : t.gn),
+      inFg: s.ci ? '#0a0a0a' : '#767676', outFg: s.co ? '#0a0a0a' : '#767676', nightsShort: nights ? nights + ' ' + t.nn : '',
+      showHint: nights === 0 && !s.booked, showNoPay: nights > 0 && !s.booked,
+      prev: () => { if (!atStart) this.shift(-1); }, next: () => this.shift(1),
+      inLabel: fmt(s.ci), outLabel: fmt(s.co), nights: nights, noNights: nights === 0,
+      spots: spots, act: act, hasSpot: s.spot > 0, noSpot: s.spot === 0, mz: s.spot > 0 ? 1.6 : 1, mo: act.x + ' ' + act.y, resetMap: () => this.setState({ spot: 0 }),
+      guests: s.guests, t: t, langs: langs, rate: rate, total: total,
+      less: () => this.setState({ guests: Math.max(1, s.guests - 1) }),
+      more: () => this.setState({ guests: Math.min(8, s.guests + 1) }),
+      lf: { nl: s.lang === 'nl' ? '#ffffff' : '#b0b0b0', en: s.lang === 'en' ? '#ffffff' : '#b0b0b0', es: s.lang === 'es' ? '#ffffff' : '#b0b0b0', de: s.lang === 'de' ? '#ffffff' : '#b0b0b0' },
+      lbd: { nl: s.lang === 'nl' ? '#ffffff' : 'transparent', en: s.lang === 'en' ? '#ffffff' : 'transparent', es: s.lang === 'es' ? '#ffffff' : 'transparent', de: s.lang === 'de' ? '#ffffff' : 'transparent' },
+      pk: { nl: () => this.setState({ lang: 'nl' }), en: () => this.setState({ lang: 'en' }), es: () => this.setState({ lang: 'es' }), de: () => this.setState({ lang: 'de' }) }
+    };
+  }
+}
+
+return Component; })();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
